@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --ink: #07090c;
-  --paper: #f2f4f0;
-  --muted: #9da6a0;
-  --lime: #c8ff5c;
-  --line: rgba(242, 244, 240, 0.12);
+  --ink: #0a0a0a;
+  --paper: #ededed;
+  --muted: #a0a0a0;
+  --lime: #e5e5e5;
+  --line: rgba(255, 255, 255, 0.12);
 }
 
 html {
@@ -118,7 +118,7 @@ a {
   position: fixed;
   z-index: -1;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(200, 255, 92, 0.14), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06), transparent 65%);
   filter: blur(4px);
   transition: opacity 0.3s;
 }
@@ -135,8 +135,8 @@ a {
 
 /* eyebrow label */
 .eyebrow {
-  color: var(--lime);
-  font: 500 11px/1 var(--font-dm-mono), monospace;
+  color: var(--sk-fg-muted);
+  font: 500 11px/1 var(--font-geist-mono), monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   display: flex;
@@ -145,11 +145,11 @@ a {
 }
 .eyebrow::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 12px var(--lime);
+  background: var(--sk-fg);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
 }
 
 .eyebrow-dark {
@@ -295,9 +295,9 @@ a {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(200, 255, 92, 0.16),
-    rgba(200, 255, 92, 0.35),
-    rgba(200, 255, 92, 0.16),
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.08),
     transparent
   );
   pointer-events: none;
@@ -531,11 +531,11 @@ a {
   width: 0;
   overflow: hidden;
   white-space: nowrap;
-  font-family: var(--font-dm-mono), monospace;
+  font-family: var(--font-geist-mono), monospace;
   font-size: 10px;
   letter-spacing: 0.14em;
-  color: rgba(200, 255, 92, 0.62);
-  border-right: 1px solid var(--lime);
+  color: var(--sk-fg-dim);
+  border-right: 1px solid var(--sk-fg);
   animation: hud-type var(--hud-dur, 7s) steps(var(--hud-chars, 18), end) infinite,
     hud-caret 0.9s step-end infinite;
 }
@@ -581,4 +581,297 @@ a {
     animation: none;
     border-right-color: transparent;
   }
+}
+
+
+/* ==========================================================================
+   SAKELAR.WEB.ID INSPIRED DESIGN SYSTEM (DARK DEFAULT + LIGHT OVERRIDE)
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --sk-canvas-rgb: 10, 10, 10;
+  --sk-bg: #0a0a0a;
+  --sk-surface: #111111;
+  --sk-surface-2: #141414;
+  --sk-surface-hover: #171717;
+  --sk-capsule: #191919;
+  --sk-capsule-hover: #252525;
+  --sk-composer: #181818;
+  --sk-composer-border: rgba(255, 255, 255, 0.22);
+  --sk-pill-active: #232323;
+  --sk-line: #262626;
+  --sk-line-subtle: rgba(255, 255, 255, 0.08);
+  --sk-line-strong: #363636;
+  --sk-fg: #ededed;
+  --sk-fg-strong: #ffffff;
+  --sk-fg-hero-sub: #bcbcbc;
+  --sk-fg-muted: #a0a0a0;
+  --sk-fg-dim: #888888;
+  --sk-nav-fg: #929295;
+  --sk-header-bg: rgba(10, 10, 10, 0.88);
+  --sk-annc-bg: #ededed;
+  --sk-annc-fg: #0a0a0a;
+  --sk-btn-primary-bg: #eaeaea;
+  --sk-btn-primary-fg: #111111;
+  --sk-btn-primary-hover: #ffffff;
+  --sk-shade-start: #0a0a0a;
+  --sk-shade-mid: rgba(10, 10, 10, 0.79);
+  --sk-shade-end: rgba(10, 10, 10, 0.04);
+  --sk-cube-fallback-1: #1c1c1c;
+  --sk-cube-fallback-2: #333333;
+  --sk-cube-fallback-3: #131313;
+  --sk-cube-fallback-4: #3d3d3d;
+}
+
+:root[data-theme="light"] {
+  --sk-canvas-rgb: 250, 250, 250;
+  --sk-bg: #fafafa;
+  --sk-surface: #f2f2f2;
+  --sk-surface-2: #ffffff;
+  --sk-surface-hover: #eaeaea;
+  --sk-capsule: #ffffff;
+  --sk-capsule-hover: #f4f4f5;
+  --sk-composer: rgba(255, 255, 255, 0.92);
+  --sk-composer-border: rgba(0, 0, 0, 0.16);
+  --sk-pill-active: #e4e4e7;
+  --sk-line: #e2e2e5;
+  --sk-line-subtle: rgba(0, 0, 0, 0.07);
+  --sk-line-strong: #c8c8ce;
+  --sk-fg: #121212;
+  --sk-fg-strong: #09090b;
+  --sk-fg-hero-sub: #52525b;
+  --sk-fg-muted: #595959;
+  --sk-fg-dim: #71717a;
+  --sk-nav-fg: #52525b;
+  --sk-header-bg: rgba(250, 250, 250, 0.88);
+  --sk-annc-bg: #121212;
+  --sk-annc-fg: #fafafa;
+  --sk-btn-primary-bg: #121212;
+  --sk-btn-primary-fg: #fafafa;
+  --sk-btn-primary-hover: #27272a;
+  --sk-shade-start: rgb(250, 250, 250);
+  --sk-shade-mid: rgba(250, 250, 250, 0.78);
+  --sk-shade-end: rgba(250, 250, 250, 0.04);
+  --sk-cube-fallback-1: #e4e6eb;
+  --sk-cube-fallback-2: #cfd3dc;
+  --sk-cube-fallback-3: #eff1f5;
+  --sk-cube-fallback-4: #c6cbd6;
+}
+
+.sakelar-body {
+  background-color: var(--sk-bg);
+  color: var(--sk-fg);
+  font-family: var(--font-geist), var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-geist-mono {
+  font-family: var(--font-geist-mono), var(--font-dm-mono), monospace;
+}
+
+.sk-container {
+  width: min(1160px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .sk-container {
+    width: calc(100% - 32px);
+  }
+}
+
+/* Sakelar Isometric Fallback Grid */
+.sk-cube-fallback {
+  background:
+    repeating-linear-gradient(
+      30deg,
+      transparent 0 40px,
+      var(--sk-cube-fallback-4) 41px 42px,
+      transparent 43px 82px
+    ),
+    repeating-linear-gradient(
+      -30deg,
+      var(--sk-cube-fallback-1) 0 40px,
+      var(--sk-cube-fallback-2) 41px 42px,
+      var(--sk-cube-fallback-3) 43px 82px
+    );
+  opacity: 0.45;
+}
+
+/* Hero vertical mask + directional shade */
+.sk-hero-art {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 77%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 77%, transparent);
+}
+
+.sk-cube-shade {
+  background: linear-gradient(
+    90deg,
+    var(--sk-shade-start) 0%,
+    var(--sk-shade-mid) 17%,
+    var(--sk-shade-end) 70%
+  );
+}
+
+@media (max-width: 767px) {
+  .sk-cube-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--sk-canvas-rgb), 0.45) 0%,
+      rgba(var(--sk-canvas-rgb), 0.3) 26%,
+      rgba(var(--sk-canvas-rgb), 0.36) 54%,
+      rgba(var(--sk-canvas-rgb), 0.18) 82%,
+      var(--sk-shade-start) 100%
+    );
+  }
+}
+
+.sk-hero-vignette {
+  background: radial-gradient(
+    ellipse 85% 38% at 50% 51%,
+    rgba(var(--sk-canvas-rgb), 0.25),
+    transparent 100%
+  );
+}
+
+/* Sakelar Infinite Provider / Ecosystem Marquee */
+@keyframes sk-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sk-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+.sk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sk-marquee-scroll 32s linear infinite;
+}
+
+.sk-marquee-track:hover,
+.sk-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-marquee-track {
+    animation: none;
+  }
+}
+
+/* Sakelar Statement Gradient Cards (Monochrome Silver & Soft Ice) */
+.sk-statement-lavender {
+  background:
+    radial-gradient(ellipse at 0% 0%, #d4e4fa 0%, transparent 65%),
+    linear-gradient(130deg, #e2ebf8, #ebeef5 48%, #f3f1f8);
+  color: #18181b;
+}
+
+.sk-statement-lime {
+  background: linear-gradient(155deg, #f4f4f5, #d4d4d8);
+  color: #18181b;
+}
+
+/* Sakelar FAQ Smooth Grid Accordion */
+.sk-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sk-faq-answer[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.sk-faq-answer-inner {
+  overflow: hidden;
+}
+
+/* Press micro-interaction */
+.sk-press:active {
+  transform: translateY(1px);
+}
+
+
+/* Subtle metallic sheen sweep for animated Bagas logo */
+@keyframes sk-sheen {
+  0%,
+  72% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+.sk-logo-sheen {
+  background-image: linear-gradient(
+    110deg,
+    var(--sk-fg-strong) 0%,
+    var(--sk-fg-strong) 38%,
+    var(--sk-fg-dim) 50%,
+    var(--sk-fg-strong) 62%,
+    var(--sk-fg-strong) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sk-sheen 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-logo-sheen {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+
+/* ==========================================================================
+   ULTRA-MODERN 2026 SPECULAR SURFACES & FLOATING GLASS DOCK
+   ========================================================================== */
+
+:root,
+:root[data-theme="dark"] {
+  --sk-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.008) 100%), #111113;
+  --sk-card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --sk-dock-bg: rgba(14, 14, 17, 0.76);
+  --sk-dock-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 18px 42px -10px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme="light"] {
+  --sk-card-bg: linear-gradient(180deg, #ffffff 0%, #f7f7f8 100%);
+  --sk-card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 10px 28px -10px rgba(0, 0, 0, 0.07);
+  --sk-dock-bg: rgba(255, 255, 255, 0.82);
+  --sk-dock-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 1), 0 14px 34px -10px rgba(0, 0, 0, 0.09);
+}
+
+.sk-card {
+  background: var(--sk-card-bg);
+  border: 1px solid var(--sk-line);
+  box-shadow: var(--sk-card-shadow);
+  transition: border-color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.sk-card:hover {
+  border-color: var(--sk-line-strong);
+}
+
+.sk-floating-dock {
+  background: var(--sk-dock-bg);
+  border: 1px solid var(--sk-line);
+  box-shadow: var(--sk-dock-shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }

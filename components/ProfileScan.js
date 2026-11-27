@@ -152,31 +152,31 @@ export default function ProfileScan() {
 
   return (
     <div className="float-y w-full max-w-[520px]">
-      <div className="border border-lime/30 bg-[#080b09] rounded-lg overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,.45)]">
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-line bg-[#0c100d]">
+      <div className="border border-white/15 bg-[#0e0e10] rounded-xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,.5)]">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#141416]">
           <div className="flex items-center gap-3">
             <span className="flex gap-1.5">
-              <i className="w-2.5 h-2.5 rounded-full bg-[#ff5f57] inline-block" />
-              <i className="w-2.5 h-2.5 rounded-full bg-[#febc2e] inline-block" />
-              <i className="w-2.5 h-2.5 rounded-full bg-[#28c840] inline-block" />
+              <i className="w-2.5 h-2.5 rounded-full bg-white/25 inline-block" />
+              <i className="w-2.5 h-2.5 rounded-full bg-white/25 inline-block" />
+              <i className="w-2.5 h-2.5 rounded-full bg-white/25 inline-block" />
             </span>
-            <span className="font-mono text-[10px] text-[#8d9790] hidden sm:inline">
+            <span className="font-mono text-[10px] text-[#9a9aa0] hidden sm:inline">
               bagas@web3 ~ $ ./profile-scan --live
             </span>
           </div>
-          <span className="flex items-center gap-1.5 font-mono text-[9px] text-lime tracking-wide">
-            <i className="w-1.5 h-1.5 rounded-full bg-lime pulse-dot shadow-[0_0_9px_var(--lime)]" />
+          <span className="flex items-center gap-1.5 font-mono text-[9px] text-[#e4e4e7] tracking-wide">
+            <i className="w-1.5 h-1.5 rounded-full bg-white pulse-dot shadow-[0_0_8px_rgba(255,255,255,0.65)]" />
             LIVE
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-[1.15fr_1fr]">
-          <div className="border-b sm:border-b-0 sm:border-r border-line p-3">
-            <div className="font-mono text-[9px] tracking-wide text-[#7d887f] mb-2">VISUAL_MAP</div>
+          <div className="border-b sm:border-b-0 sm:border-r border-white/10 p-3">
+            <div className="font-mono text-[9px] tracking-wide text-[#88888d] mb-2">VISUAL_MAP</div>
             <div ref={boxRef} className="relative w-full aspect-square overflow-hidden">
               <pre
                 ref={preRef}
-                className={`scan-ascii absolute top-0 left-0 font-mono text-lime leading-[1.05] whitespace-pre select-none m-0 ${
+                className={`scan-ascii absolute top-0 left-0 font-mono text-[#d4d4d8] leading-[1.05] whitespace-pre select-none m-0 ${
                   glitching ? "is-glitching" : ""
                 }`}
                 style={{ fontSize: "8px" }}

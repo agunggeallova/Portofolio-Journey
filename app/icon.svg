@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Specular Dark Squircle Badge (high contrast on both light & dark browser tabs) -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0D0D10"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#34343D" stroke-width="1.5"/>
+  <!-- Isometric 3D Stepped Cube Mark matching BagasLogo & Hero WebGL Cubes -->
+  <!-- Top lit diamond face -->
+  <path d="M32 13L49.5 23.1L32 33.2L14.5 23.1L32 13Z" fill="#FFFFFF"/>
+  <!-- Left shaded face -->
+  <path d="M14.5 23.1L32 33.2V52L14.5 41.9V23.1Z" fill="#52525B"/>
+  <!-- Right silver face -->
+  <path d="M49.5 23.1L32 33.2V52L49.5 41.9V23.1Z" fill="#B4B4BD"/>
+  <!-- Crisp inner specular ridge -->
+  <path d="M14.5 23.1L32 33.2L49.5 23.1" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

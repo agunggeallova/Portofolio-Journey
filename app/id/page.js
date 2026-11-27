@@ -7,9 +7,9 @@ import { site } from "../../lib/site";
   of only the client-toggled English one. LanguageProvider keys off /id.
 */
 export const metadata = {
-  title: `${site.name} — Growth, Produk & Riset Web3`,
+  title: `${site.name} | Growth, Produk & Riset Web3`,
   description:
-    "Portofolio Bagas Ady Santoso, praktisi Web3 yang bekerja di growth, produk, komunitas, riset, partnership, dan teknologi baru.",
+    "Portofolio Bagas Ady Santoso, Web3 builder sejak 2017 yang aktif di growth, produk, komunitas, riset, partnership, dan web modern.",
   alternates: {
     canonical: "/id",
     languages: { en: "/", id: "/id", "x-default": "/" },
@@ -18,9 +18,9 @@ export const metadata = {
     type: "profile",
     siteName: site.name,
     url: `${site.url}/id`,
-    title: `${site.name} — Growth, Produk & Riset Web3`,
+    title: `${site.name} | Growth, Produk & Riset Web3`,
     description:
-      "Portofolio Bagas Ady Santoso, praktisi Web3 yang bekerja di growth, produk, komunitas, riset, partnership, dan teknologi baru.",
+      "Portofolio Bagas Ady Santoso, Web3 builder sejak 2017 yang aktif di growth, produk, komunitas, riset, partnership, dan web modern.",
     locale: "id_ID",
     localeAlternate: ["en_US"],
     firstName: "Bagas Ady",
@@ -28,9 +28,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Growth, Produk & Riset Web3`,
+    title: `${site.name} | Growth, Produk & Riset Web3`,
     description:
-      "Portofolio Bagas Ady Santoso, praktisi Web3 yang bekerja di growth, produk, komunitas, riset, partnership, dan teknologi baru.",
+      "Portofolio Bagas Ady Santoso, Web3 builder sejak 2017 yang aktif di growth, produk, komunitas, riset, partnership, dan web modern.",
   },
 };
 

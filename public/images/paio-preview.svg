@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#0B0B0D"/>
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#FFFFFF" fill-opacity="0.1"/>
+    </pattern>
+    <radialGradient id="spot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#dots)"/>
+  <rect width="1280" height="720" fill="url(#spot)"/>
+  <!-- Network Nodes -->
+  <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5">
+    <line x1="640" y1="360" x2="320" y2="210"/>
+    <line x1="640" y1="360" x2="960" y2="210"/>
+    <line x1="640" y1="360" x2="290" y2="500"/>
+    <line x1="640" y1="360" x2="990" y2="500"/>
+    <line x1="320" y1="210" x2="960" y2="210"/>
+    <line x1="290" y1="500" x2="990" y2="500"/>
+  </g>
+  <!-- Center Hub -->
+  <rect x="440" y="255" width="400" height="210" rx="22" fill="#131317" stroke="#36363E" stroke-width="1.5"/>
+  <text x="640" y="328" text-anchor="middle" fill="#8E8E95" font-family="monospace" font-size="13" letter-spacing="4">WEB3 ECOSYSTEM HUB</text>
+  <text x="640" y="388" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="48" font-weight="700" letter-spacing="-1">PAIO</text>
+  <text x="640" y="424" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="14" letter-spacing="3">COMMUNITY &amp; PARTNERSHIPS</text>
+  <!-- Satellite Pills -->
+  <rect x="210" y="182" width="200" height="54" rx="27" fill="#151519" stroke="#2D2D34"/>
+  <text x="310" y="214" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="13">CAMPAIGNS</text>
+  <rect x="870" y="182" width="200" height="54" rx="27" fill="#151519" stroke="#2D2D34"/>
+  <text x="970" y="214" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="13">PARTNERSHIPS</text>
+  <rect x="190" y="472" width="210" height="54" rx="27" fill="#151519" stroke="#2D2D34"/>
+  <text x="295" y="504" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="13">DISCOVERY</text>
+  <rect x="880" y="472" width="210" height="54" rx="27" fill="#151519" stroke="#2D2D34"/>
+  <text x="985" y="504" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="13">REAL EXPOSURE</text>
+</svg>

@@ -1,49 +1,41 @@
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import Ticker from "../components/Ticker";
-import About from "../components/About";
-import SelectedWork from "../components/SelectedWork";
-import ContributedTo from "../components/ContributedTo";
-import Experience from "../components/Experience";
-import Capabilities from "../components/Capabilities";
-import Writing from "../components/Writing";
-import Lab from "../components/Lab";
-import Currently from "../components/Currently";
-import Contact from "../components/Contact";
-import NetworkCanvas from "../components/NetworkCanvas";
+import { ScrollProgressBar } from "../components/sakelar/Reveal";
+import Navbar from "../components/sakelar/Navbar";
+import Hero from "../components/sakelar/Hero";
+import EcosystemMarquee from "../components/sakelar/EcosystemMarquee";
+import AboutPortrait from "../components/sakelar/AboutPortrait";
+import ProjectsSection from "../components/sakelar/ProjectsSection";
+import AnimationStudioSection from "../components/sakelar/AnimationStudioSection";
+import LabAndWriting from "../components/sakelar/LabAndWriting";
+import TechStackShowcase from "../components/sakelar/TechStackShowcase";
+import ExperienceSection from "../components/sakelar/ExperienceSection";
+import FaqAndStatements from "../components/sakelar/FaqAndStatements";
+import ContactFooter from "../components/sakelar/ContactFooter";
 import CursorGlow from "../components/CursorGlow";
-import ScrollProgress from "../components/ScrollProgress";
 
 export default function Home() {
   return (
-    <>
-      <NetworkCanvas />
-      <div className="grid-overlay" aria-hidden="true" />
+    <div
+      className="relative min-h-screen overflow-x-clip selection:bg-white/20"
+      style={{ backgroundColor: "var(--sk-bg)", color: "var(--sk-fg)" }}
+    >
+      {/* Subtle Ambient Effects */}
       <div className="grain-overlay" aria-hidden="true" />
       <CursorGlow />
-      <ScrollProgress />
 
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-
+      <ScrollProgressBar />
       <Navbar />
-
       <main id="main">
-        {/* 00 hero → 01 about → 02 work → 03 experience → 04 capabilities
-            → 05 writing → 06 lab → 07 currently → 08 contact */}
         <Hero />
-        <Ticker />
-        <About />
-        <SelectedWork />
-        <ContributedTo />
-        <Experience />
-        <Capabilities />
-        <Writing />
-        <Lab />
-        <Currently />
-        <Contact />
+        <EcosystemMarquee />
+        <AboutPortrait />
+        <ProjectsSection />
+        <AnimationStudioSection />
+        <LabAndWriting />
+        <TechStackShowcase />
+        <ExperienceSection />
+        <FaqAndStatements />
       </main>
-    </>
+      <ContactFooter />
+    </div>
   );
 }

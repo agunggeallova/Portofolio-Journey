@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   const study = caseStudies[slug]?.en;
   if (!study) return {};
 
-  const title = `${study.name} — Case Study`;
+  const title = `${study.name} | Case Study`;
   return {
     title,
     description: study.tagline,
@@ -29,13 +29,13 @@ export async function generateMetadata({ params }) {
     // images omitted so the case study inherits the generated root card
     openGraph: {
       type: "article",
-      title: `${title} — ${site.name}`,
+      title: `${title} | ${site.name}`,
       description: study.tagline,
       url: `${site.url}/work/${slug}`,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} — ${site.name}`,
+      title: `${title} | ${site.name}`,
       description: study.tagline,
     },
   };

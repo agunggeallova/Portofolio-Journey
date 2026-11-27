@@ -1,8 +1,21 @@
-import { Space_Grotesk, Manrope, DM_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk, Manrope, DM_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "../lib/LanguageContext";
+import { ThemeProvider } from "../components/sakelar/ThemeContext";
 import { site, linkedinUrl, mediumUrl, telegramUrl } from "../lib/site";
 import "./globals.css";
+
+const geist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -25,23 +38,25 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
-const title = `${site.name} — Web3 Growth, Product & Research`;
+const title = `${site.name} (0xbagas) | Web3 Product, Growth & Frontend Builder`;
 const description =
-  "Portfolio of Bagas Ady Santoso, a Web3 builder working across growth, product, community, research, partnerships, and emerging technology.";
+  "Portofolio Bagas Ady Santoso (0xbagas), Web3 builder sejak 2017 yang aktif di produk, growth, UI/UX, komunitas, riset, dan web development.";
 
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: `%s — ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description,
   keywords: [
     "Bagas Ady Santoso",
+    "0xbagas",
     "Web3",
     "Web3 Growth",
     "Web3 Product",
-    "Community Growth",
+    "Frontend Developer",
+    "UI/UX Designer",
     "Blockchain Research",
     "Indonesia",
   ],
@@ -49,13 +64,8 @@ export const metadata = {
   creator: site.name,
   alternates: {
     canonical: "/",
-    // The homepage exists in both languages at stable URLs, so crawlers can
-    // serve the Indonesian copy to Indonesian searchers instead of only the
-    // client-toggled English one.
     languages: { en: "/", id: "/id", "x-default": "/" },
   },
-  // No `images` here on purpose: app/opengraph-image.js and app/twitter-image.js
-  // generate the 1200x630 card and register the tags themselves.
   openGraph: {
     type: "profile",
     siteName: site.name,
@@ -79,28 +89,31 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#07090c",
-  colorScheme: "dark",
+  themeColor: "#0a0a0a",
+  colorScheme: "dark light",
 };
 
-// Person schema so search engines can connect the name, role and profiles.
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
+  alternateName: "0xbagas",
   url: site.url,
+  image: `${site.url}/bagas-ady-santoso.webp`,
   jobTitle: site.role,
   email: `mailto:${site.email}`,
   address: {
     "@type": "PostalAddress",
     addressCountry: site.location,
   },
-  sameAs: [linkedinUrl, mediumUrl, telegramUrl],
+  sameAs: [linkedinUrl, mediumUrl, telegramUrl, "https://github.com/agunggeallova"],
   knowsAbout: [
     "Web3",
     "Blockchain",
     "Community Growth",
     "Product Management",
+    "Frontend Development",
+    "UI/UX Design",
     "Protocol Research",
     "Partnerships",
   ],
@@ -108,13 +121,20 @@ const personSchema = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${dmMono.variable}`}>
-      <body className="bg-ink text-paper font-sans antialiased overflow-x-hidden">
+    <html
+      lang="id"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable} ${manrope.variable} ${dmMono.variable}`}
+    >
+      <body className="sakelar-body antialiased overflow-x-hidden">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
-        <LanguageProvider>{children}</LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }) {
   const study = caseStudies[slug]?.id;
   if (!study) return {};
 
-  const title = `${study.name} — Studi Kasus`;
+  const title = `${study.name} | Studi Kasus`;
   return {
     title,
     description: study.tagline,
@@ -26,14 +26,14 @@ export async function generateMetadata({ params }) {
     },
     openGraph: {
       type: "article",
-      title: `${title} — ${site.name}`,
+      title: `${title} | ${site.name}`,
       description: study.tagline,
       url: `${site.url}/id/work/${slug}`,
       locale: "id_ID",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} — ${site.name}`,
+      title: `${title} | ${site.name}`,
       description: study.tagline,
     },
   };
