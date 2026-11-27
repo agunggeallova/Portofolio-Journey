@@ -110,7 +110,6 @@ export default function LiveStatusTerminal() {
       return () => clearTimeout(timer);
     }
 
-    // Hold briefly once finished typing, push into rolling history, and advance loop
     const holdTimer = setTimeout(() => {
       setHistory((prev) => {
         const next = [...prev.slice(-3), cursorIdx % lines.length];
@@ -125,37 +124,36 @@ export default function LiveStatusTerminal() {
   }, [typedChars, cursorIdx, activeEntry.cmd.length, lines.length]);
 
   return (
-    <div className="sk-card flex h-full flex-col overflow-hidden rounded-[20px] p-2">
+    <div className="sk-card flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[20px] p-2">
       <div
-        className="flex h-full flex-col overflow-hidden rounded-[14px] border"
+        className="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[14px] border"
         style={{
           borderColor: "var(--sk-line)",
           backgroundColor: "#0c0c0f",
         }}
       >
         {/* Terminal Top Bar */}
-        <div className="flex items-center justify-between border-b border-white/10 bg-[#121216] px-4 py-3">
-          <span className="flex items-center gap-2 font-geist-mono text-[11px] tracking-[0.12em] text-zinc-400">
-            <Terminal className="h-3.5 w-3.5 text-zinc-200" />
-            <span>STATUS.LOG</span>
+        <div className="flex min-w-0 items-center justify-between gap-2 border-b border-white/10 bg-[#121216] px-4 py-3">
+          <span className="flex min-w-0 items-center gap-2 font-geist-mono text-[11px] tracking-[0.12em] text-zinc-400">
+            <Terminal className="h-3.5 w-3.5 shrink-0 text-zinc-200" />
+            <span className="truncate">STATUS.LOG</span>
             <span className="hidden text-[10px] text-zinc-600 sm:inline">{"// watch --loop"}</span>
           </span>
 
-          <span className="flex items-center gap-1.5 font-geist-mono text-[10px] tracking-wider text-zinc-200">
+          <span className="flex shrink-0 items-center gap-1.5 font-geist-mono text-[10px] tracking-wider text-zinc-200">
             <i className="h-1.5 w-1.5 rounded-full bg-white pulse-dot shadow-[0_0_8px_rgba(255,255,255,0.7)]" />
             LIVE
           </span>
         </div>
 
         {/* Rolling Code Execution Stream */}
-        <div className="relative flex flex-1 flex-col justify-end overflow-hidden p-4 sm:p-5 font-geist-mono text-[11.5px] leading-[1.65]">
-          {/* Subtle top fade mask so scrolling lines dissolve cleanly */}
+        <div className="relative flex w-full min-w-0 flex-1 flex-col justify-end overflow-hidden p-4 sm:p-5 font-geist-mono text-[11px] sm:text-[11.5px] leading-[1.65]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-[#0c0c0f] to-transparent"
           />
 
-          <div className="space-y-3">
+          <div className="w-full min-w-0 space-y-3">
             <AnimatePresence initial={false} mode="popLayout">
               {history.map((lineIndex, pos) => {
                 const item = lines[lineIndex % lines.length];
@@ -166,27 +164,29 @@ export default function LiveStatusTerminal() {
                     animate={{ opacity: pos === 0 ? 0.42 : 0.72, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="border-l border-white/10 pl-3"
+                    className="w-full min-w-0 overflow-hidden border-l border-white/10 pl-3"
                   >
-                    <div className="flex items-center gap-2 text-zinc-400">
-                      <span className="rounded bg-white/[0.07] px-1.5 py-0.2 text-[9.5px] text-zinc-300">
+                    <div className="flex w-full min-w-0 items-center gap-2 text-zinc-400">
+                      <span className="shrink-0 rounded bg-white/[0.07] px-1.5 py-0.2 text-[9.5px] text-zinc-300">
                         {item.tag}
                       </span>
-                      <span className="truncate text-zinc-300">{item.cmd}</span>
+                      <span className="min-w-0 flex-1 truncate text-zinc-300">{item.cmd}</span>
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-zinc-500">{item.out}</div>
+                    <div className="mt-0.5 w-full min-w-0 truncate text-[10.5px] text-zinc-500">
+                      {item.out}
+                    </div>
                   </motion.div>
                 );
               })}
             </AnimatePresence>
 
             {/* Active Typing Code Line */}
-            <div className="rounded-[10px] border border-white/15 bg-white/[0.03] p-3">
-              <div className="flex items-start gap-2 text-white">
-                <span className="mt-0.5 shrink-0 rounded bg-white text-[#0a0a0a] px-1.5 py-0.2 text-[9.5px] font-bold">
+            <div className="w-full min-w-0 overflow-hidden rounded-[10px] border border-white/15 bg-white/[0.03] p-3">
+              <div className="flex w-full min-w-0 items-start gap-2 text-white">
+                <span className="mt-0.5 shrink-0 rounded bg-white px-1.5 py-0.2 text-[9.5px] font-bold text-[#0a0a0a]">
                   {activeEntry.tag}
                 </span>
-                <span className="break-all text-[11.5px] text-zinc-100">
+                <span className="min-w-0 flex-1 break-words text-[11px] sm:text-[11.5px] text-zinc-100">
                   {activeEntry.cmd.slice(0, typedChars)}
                   <span
                     aria-hidden="true"
@@ -196,8 +196,10 @@ export default function LiveStatusTerminal() {
               </div>
 
               <div
-                className={`mt-1.5 text-[11px] transition-opacity duration-200 ${
-                  typedChars >= activeEntry.cmd.length ? "opacity-100 text-zinc-300" : "opacity-40 text-zinc-500"
+                className={`mt-1.5 w-full min-w-0 truncate text-[10.5px] transition-opacity duration-200 ${
+                  typedChars >= activeEntry.cmd.length
+                    ? "opacity-100 text-zinc-300"
+                    : "opacity-40 text-zinc-500"
                 }`}
               >
                 {typedChars >= activeEntry.cmd.length ? activeEntry.out : "// executing..."}

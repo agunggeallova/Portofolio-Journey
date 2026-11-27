@@ -174,10 +174,10 @@ export default function LabAndWriting() {
         {/* Bottom Row: Auto-Synced Medium Research + Running-Code Looping STATUS.LOG */}
         <div className="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-12">
           {/* Auto-Synced Medium Research Card */}
-          <Reveal className="lg:col-span-7">
-            <div className="sk-card flex h-full flex-col justify-between rounded-[20px] p-2">
+          <Reveal className="min-w-0 lg:col-span-7">
+            <div className="sk-card flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-[20px] p-2">
               <div
-                className="flex h-full flex-col justify-between rounded-[14px] border p-5 sm:p-7"
+                className="flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-[14px] border p-5 sm:p-7"
                 style={{
                   borderColor: "var(--sk-line)",
                   backgroundColor: "var(--sk-bg)",
@@ -295,7 +295,7 @@ export default function LabAndWriting() {
           </Reveal>
 
           {/* Running-Code Looping STATUS.LOG Live Terminal */}
-          <Reveal delay={0.1} className="lg:col-span-5">
+          <Reveal delay={0.1} className="min-w-0 lg:col-span-5">
             <LiveStatusTerminal />
           </Reveal>
         </div>

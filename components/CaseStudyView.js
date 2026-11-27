@@ -25,21 +25,25 @@ export default function CaseStudyView({ slug }) {
     >
       {/* Floating Top Glass Dock */}
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-        <div className="sk-floating-dock mx-auto flex h-[58px] max-w-[1040px] items-center justify-between rounded-full px-4 sm:px-5">
-          <div className="flex items-center gap-4">
+        <div className="sk-floating-dock mx-auto flex h-[58px] max-w-[1040px] items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-4">
             <BagasLogo size="sm" />
-            <span className="hidden h-4 w-px sm:inline-block" style={{ backgroundColor: "var(--sk-line)" }} />
+            <span className="h-4 w-px shrink-0" style={{ backgroundColor: "var(--sk-line)" }} />
             <Link
               href="/#projects"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium transition-opacity hover:opacity-100 opacity-80"
-              style={{ color: "var(--sk-fg)" }}
+              aria-label={t.back}
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] font-medium opacity-85 transition-opacity hover:opacity-100 sm:border-0 sm:px-0 sm:py-0 sm:text-[12.5px]"
+              style={{
+                borderColor: "var(--sk-line)",
+                color: "var(--sk-fg)",
+              }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{t.back}</span>
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">{t.back}</span>
             </Link>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={toggleTheme}

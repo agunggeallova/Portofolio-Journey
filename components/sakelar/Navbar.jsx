@@ -90,9 +90,9 @@ export default function Navbar() {
           {/* Animated Bagas Text Logo */}
           <BagasLogo size="sm" />
 
-          {/* Desktop Navigation with Sliding Scroll-Spy Pill */}
+          {/* Desktop Navigation with Sliding Scroll-Spy Pill (lg+ so 768px tablet never overflows) */}
           <nav
-            className="hidden items-center gap-1 md:flex"
+            className="hidden items-center gap-1 lg:flex"
             aria-label="Main navigation"
           >
             {links.map((item) => {
@@ -196,13 +196,13 @@ export default function Navbar() {
               {lang === "en" ? "Let's Talk" : "Kontak"}
             </a>
 
-            {/* Mobile Hamburger Morph */}
+            {/* Mobile & Tablet Hamburger Morph */}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
               aria-expanded={mobileOpen}
-              className="inline-flex h-8 w-8 flex-col items-center justify-center gap-1 rounded-full border md:hidden"
+              className="inline-flex h-8 w-8 flex-col items-center justify-center gap-1 rounded-full border lg:hidden"
               style={{
                 borderColor: "var(--sk-line)",
                 backgroundColor: "var(--sk-surface)",
@@ -232,7 +232,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="sk-floating-dock mx-auto mt-2 max-w-[1080px] overflow-hidden rounded-[22px] p-4 md:hidden"
+              className="sk-floating-dock mx-auto mt-2 max-w-[1080px] overflow-hidden rounded-[22px] p-4 lg:hidden"
             >
               <nav className="flex flex-col gap-1">
                 {links.map((item) => (

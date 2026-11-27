@@ -175,37 +175,37 @@ export default function ProjectCard({ project, onPreview, isHeroCard = false }) 
           </div>
         </div>
 
-        {/* Strict Conditional Action Row: Only verified liveUrl / repoUrl rendered */}
+        {/* Strict Conditional Action Row: wraps cleanly on narrow tablet cards without breaking button text */}
         <div
-          className="mt-5 flex items-center justify-between gap-3 border-t pt-3.5"
+          className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5"
           style={{ borderColor: "var(--sk-line)" }}
         >
           {project.liveUrl ? (
             project.isInternalLive ? (
               <Link
                 href={project.liveUrl}
-                className="sk-press group/link inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold transition hover:opacity-90"
+                className="sk-press group/link inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-semibold transition hover:opacity-90"
                 style={{
                   backgroundColor: "var(--sk-btn-primary-bg)",
                   color: "var(--sk-btn-primary-fg)",
                 }}
               >
                 <span>{ctaText}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
               </Link>
             ) : (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sk-press group/link inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-semibold transition hover:opacity-90"
+                className="sk-press group/link inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[12px] font-semibold transition hover:opacity-90"
                 style={{
                   backgroundColor: "var(--sk-btn-primary-bg)",
                   color: "var(--sk-btn-primary-fg)",
                 }}
               >
                 <span>{ctaText}</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
               </a>
             )
           ) : (
@@ -217,11 +217,11 @@ export default function ProjectCard({ project, onPreview, isHeroCard = false }) 
             </span>
           )}
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             {project.caseStudyUrl && (
               <Link
                 href={project.caseStudyUrl}
-                className="sk-press inline-flex h-8 items-center rounded-full border px-3 font-geist-mono text-[10.5px] font-medium transition hover:opacity-85"
+                className="sk-press inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-full border px-3 font-geist-mono text-[10.5px] font-medium transition hover:opacity-85"
                 style={{
                   borderColor: "var(--sk-line-strong)",
                   backgroundColor: "var(--sk-bg)",

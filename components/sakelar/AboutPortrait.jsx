@@ -1,12 +1,100 @@
 "use client";
 
-import { useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { MapPin, Sparkles, Terminal, Image as ImageIcon, Plus } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
 import { site } from "../../lib/site";
+
+function AnimatedStat({ value, label }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const match = String(value).match(/^(\d+)(.*)$/);
+  const target = match ? Number(match[1]) : 0;
+  const suffix = match ? match[2] : "";
+  const startFrom = target > 1900 ? 2000 : 0;
+
+  const [displayNum, setDisplayNum] = useState(startFrom);
+  const [runKey, setRunKey] = useState(0);
+  const animatingRef = useRef(false);
+
+  useEffect(() => {
+    if (!inView) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let rafId = 0;
+    const duration = 1500;
+    const startTime = performance.now();
+    animatingRef.current = true;
+
+    const tick = (now) => {
+      if (prefersReduced) {
+        setDisplayNum(target);
+        animatingRef.current = false;
+        return;
+      }
+      const elapsed = now - startTime;
+      const p = Math.min(1, elapsed / duration);
+      // Smooth easeOutExpo curve
+      const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      const current = Math.round(startFrom + (target - startFrom) * eased);
+      setDisplayNum(current);
+
+      if (p < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        animatingRef.current = false;
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      animatingRef.current = false;
+    };
+  }, [inView, target, startFrom, runKey]);
+
+  const handleReplay = () => {
+    if (!animatingRef.current && inView) {
+      setRunKey((k) => k + 1);
+    }
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseEnter={handleReplay}
+      className="group cursor-default p-4 transition-colors hover:bg-white/[0.02] sm:p-5"
+      style={{ borderColor: "var(--sk-line)" }}
+    >
+      <dd
+        className="flex items-baseline text-[24px] font-semibold tracking-[-0.03em] tabular-nums sm:text-[32px]"
+        style={{ color: "var(--sk-fg-strong)" }}
+      >
+        <span>{displayNum}</span>
+        {suffix && (
+          <span
+            className="ml-0.5 transition-transform duration-300 group-hover:-translate-y-0.5"
+            style={{ color: "var(--sk-fg-muted)" }}
+          >
+            {suffix}
+          </span>
+        )}
+      </dd>
+      <dt
+        className="mt-1 text-[11px] font-medium sm:text-[12px]"
+        style={{ color: "var(--sk-fg-dim)" }}
+      >
+        {label}
+      </dt>
+    </div>
+  );
+}
 
 export default function AboutPortrait() {
   const { lang } = useLanguage();
@@ -120,24 +208,7 @@ export default function AboutPortrait() {
                 }}
               >
                 {t.stats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="p-4 sm:p-5"
-                    style={{ borderColor: "var(--sk-line)" }}
-                  >
-                    <dd
-                      className="text-[24px] font-semibold tracking-[-0.03em] tabular-nums sm:text-[32px]"
-                      style={{ color: "var(--sk-fg-strong)" }}
-                    >
-                      {stat.value}
-                    </dd>
-                    <dt
-                      className="mt-1 text-[11px] font-medium sm:text-[12px]"
-                      style={{ color: "var(--sk-fg-dim)" }}
-                    >
-                      {stat.label}
-                    </dt>
-                  </div>
+                  <AnimatedStat key={stat.label} value={stat.value} label={stat.label} />
                 ))}
               </dl>
             </Reveal>

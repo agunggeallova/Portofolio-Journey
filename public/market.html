@@ -52,24 +52,25 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.04em; color: var(--fg-strong); }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15.5px; letter-spacing: -0.04em; color: var(--fg-strong); white-space: nowrap; flex-shrink: 0; }
     .cube-box {
-      width: 28px; height: 28px; border-radius: 8px;
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
       border: 1px solid var(--line-strong); background: var(--surface);
       display: grid; place-items: center;
     }
-    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .pill-link {
-      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
-      color: var(--muted); border: 1px solid transparent; transition: .2s;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      color: var(--muted); border: 1px solid transparent; transition: .2s; white-space: nowrap;
     }
     .pill-link:hover { color: var(--fg-strong); background: rgba(255,255,255,0.05); }
     .pill-link.active { color: var(--fg-strong); background: var(--surface-2); border-color: var(--line-strong); }
     .pill-cta {
-      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: #eaeaea; color: #111; transition: .2s;
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: #eaeaea; color: #111; transition: .2s; white-space: nowrap;
     }
     .pill-cta:hover { background: #fff; }
+    .show-xs { display: none; }
 
     /* Hero */
     .hero {
@@ -178,6 +179,15 @@
       .hero { flex-direction: column; align-items: flex-start; }
       iframe { height: 310px; }
     }
+    @media (max-width: 440px) {
+      .dock-wrap { padding: 10px 10px 0; }
+      .dock { padding: 0 11px; gap: 6px; height: 50px; }
+      .nav-links { gap: 4px; }
+      .pill-link { padding: 5px 9px; font-size: 11px; }
+      .pill-cta { padding: 5px 10px; font-size: 11px; }
+      .hide-xs { display: none; }
+      .show-xs { display: inline; }
+    }
   </style>
 </head>
 <body>
@@ -196,7 +206,7 @@
       <div class="nav-links">
         <a class="pill-link" href="/scanner.html">Scanner</a>
         <a class="pill-link active" href="/market.html">Market</a>
-        <a class="pill-cta" href="/#lab">← Portofolio</a>
+        <a class="pill-cta" href="/#lab"><span class="hide-xs">← Portofolio</span><span class="show-xs">← Home</span></a>
       </div>
     </nav>
   </div>

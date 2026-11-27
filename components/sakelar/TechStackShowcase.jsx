@@ -196,7 +196,7 @@ const PILLARS = {
       ],
       metrics: [
         { k: "Rekam Jejak", v: "Sejak 2017-2018" },
-        { k: "Jaringan", v: "PAIO & 10+ Protokol" },
+        { k: "Jaringan", v: "PAIO & 30+ Project" },
       ],
     },
     {
@@ -270,7 +270,7 @@ const PILLARS = {
       ],
       metrics: [
         { k: "Track Record", v: "Active Since 2017" },
-        { k: "Network", v: "PAIO & 10+ Ecosystems" },
+        { k: "Network", v: "PAIO & 30+ Projects" },
       ],
     },
     {
