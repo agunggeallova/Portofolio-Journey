@@ -18,7 +18,6 @@ export default function robots() {
       ...AI_ANSWER_ENGINES.map((agent) => ({
         userAgent: agent,
         allow: "/",
-        disallow: "/api/",
       })),
       ...BLOCKED_SCRAPERS.map((agent) => ({
         userAgent: agent,
