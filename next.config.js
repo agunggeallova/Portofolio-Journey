@@ -20,14 +20,25 @@ const nextConfig = {
     ];
   },
   async headers() {
+    const csp = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://s.tradingview.com https://s3.tradingview.com",
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+      "img-src 'self' data: blob: https:",
+      "font-src 'self' data: https://fonts.gstatic.com",
+      "connect-src 'self' https://api.gopluslabs.io https://api.dexscreener.com https://api.coingecko.com https://pro-api.coinmarketcap.com https://www.youtube.com https://medium.com https://vitals.vercel-insights.com",
+      "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://s.tradingview.com https://dexscreener.com",
+      "frame-ancestors 'none'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ].join("; ");
+
     return [
       {
-        // Applied to every route. CSP is deliberately omitted: the Lab pages
-        // embed TradingView and pull CoinMarketCap imagery, and a policy loose
-        // enough to allow that would protect very little. The other headers
-        // below carry real value at no compatibility cost.
         source: "/(.*)",
         headers: [
+          { key: "Content-Security-Policy", value: csp },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -38,6 +49,16 @@ const nextConfig = {
           {
             key: "Strict-Transport-Security",
             value: "max-age=63072000; includeSubDomains; preload",
+          },
+        ],
+      },
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </feed.xml>; rel="alternate"; type="application/rss+xml", </index.md>; rel="alternate"; type="text/markdown"',
           },
         ],
       },

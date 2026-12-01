@@ -1,0 +1,43 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Bagas Ady Santoso (0xbagas) Portfolio",
+  "home_page_url": "https://www.0xbagas.web.id",
+  "feed_url": "https://www.0xbagas.web.id/feed.json",
+  "description": "Portfolio, case studies, CV, and interactive 0xLab Web3 tools by Bagas Ady Santoso.",
+  "authors": [
+    {
+      "name": "Bagas Ady Santoso",
+      "url": "https://www.0xbagas.web.id"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://www.0xbagas.web.id/work/plubit",
+      "url": "https://www.0xbagas.web.id/work/plubit",
+      "title": "PLUBIT Crypto Exchange - Product & Exchange Operations",
+      "content_text": "White-label exchange setup, UI/UX, pre-release QA, Broker Panel rollout, and Market Maker coordination.",
+      "date_published": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": "https://www.0xbagas.web.id/work/dom",
+      "url": "https://www.0xbagas.web.id/work/dom",
+      "title": "Dungeon of Miners (DOM) - Web3 Product & Ecosystem",
+      "content_text": "Telegram Mini App & Web3 idle-mining game on BNB Smart Chain with 1B fixed supply and 6 Halving eras.",
+      "date_published": "2026-11-27T00:00:00Z"
+    },
+    {
+      "id": "https://www.0xbagas.web.id/work/paio",
+      "url": "https://www.0xbagas.web.id/work/paio",
+      "title": "PAIO Community & Partnerships",
+      "content_text": "Web3 community focused on ecosystem exploration, partnership outreach, and campaigns.",
+      "date_published": "2026-11-20T00:00:00Z"
+    },
+    {
+      "id": "https://www.0xbagas.web.id/lab/scanner",
+      "url": "https://www.0xbagas.web.id/lab/scanner",
+      "title": "0xLab EVM Contract Scanner",
+      "content_text": "Real-time EVM token contract security check (GoPlus) + DexScreener liquidity.",
+      "date_published": "2026-12-01T00:00:00Z"
+    }
+  ]
+}

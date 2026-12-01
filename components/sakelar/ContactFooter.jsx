@@ -278,6 +278,9 @@ export default function ContactFooter() {
             <Link href="/cv" className="opacity-80 transition hover:opacity-100">
               CV
             </Link>
+            <Link href="/privacy" className="opacity-80 transition hover:opacity-100">
+              Privacy
+            </Link>
           </div>
         </div>
       </div>

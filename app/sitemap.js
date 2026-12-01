@@ -53,6 +53,12 @@ export default function sitemap() {
       priority: 0.7,
     },
     {
+      url: `${site.url}/privacy`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
       url: `${site.url}/lab/market`,
       lastModified: now,
       changeFrequency: "weekly",
