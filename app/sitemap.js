@@ -46,19 +46,23 @@ export default function sitemap() {
         alternates: { languages: languages(`/work/${slug}`, `/id/work/${slug}`) },
       },
     ]),
-    // The lab tools are static pages served from public/, so they are listed
-    // explicitly rather than discovered from the route tree.
     {
-      url: `${site.url}/market.html`,
+      url: `${site.url}/cv`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.5,
+      priority: 0.7,
     },
     {
-      url: `${site.url}/scanner.html`,
+      url: `${site.url}/lab/market`,
       lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    },
+    {
+      url: `${site.url}/lab/scanner`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.6,
     },
   ];
 }

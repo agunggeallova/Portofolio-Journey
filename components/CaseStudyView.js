@@ -1,20 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Sun, Moon, Send, Mail } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Sun, Moon, Send, Mail } from "lucide-react";
 import { useLanguage } from "../lib/LanguageContext";
 import { useTheme } from "./sakelar/ThemeContext";
 import { translations } from "../lib/translations";
-import { caseStudies } from "../lib/caseStudies";
+import { caseStudies, caseStudySlugs } from "../lib/caseStudies";
 import { site, telegramUrl } from "../lib/site";
 import BagasLogo from "./sakelar/BagasLogo";
 import { Reveal } from "./sakelar/Reveal";
 
 export default function CaseStudyView({ slug }) {
+  const pathname = usePathname();
   const { lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const t = translations[lang]?.caseStudy || translations.id.caseStudy;
   const study = caseStudies[slug]?.[lang] || caseStudies[slug]?.id;
+
+  const isIdRoute = typeof pathname === "string" && pathname.startsWith("/id");
+  const idx = caseStudySlugs.indexOf(slug);
+  const prevSlug =
+    idx >= 0 ? caseStudySlugs[(idx - 1 + caseStudySlugs.length) % caseStudySlugs.length] : null;
+  const nextSlug = idx >= 0 ? caseStudySlugs[(idx + 1) % caseStudySlugs.length] : null;
+  const prevStudy = prevSlug ? caseStudies[prevSlug]?.[lang] || caseStudies[prevSlug]?.id : null;
+  const nextStudy = nextSlug ? caseStudies[nextSlug]?.[lang] || caseStudies[nextSlug]?.id : null;
+  const makeWorkHref = (targetSlug) => `${isIdRoute ? "/id" : ""}/work/${targetSlug}`;
 
   if (!study) return null;
 
@@ -27,7 +38,7 @@ export default function CaseStudyView({ slug }) {
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
         <div className="sk-floating-dock mx-auto flex h-[58px] max-w-[1040px] items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-4">
-            <BagasLogo size="sm" />
+            <BagasLogo size="sm" href="/" compactOnMobile />
             <span className="h-4 w-px shrink-0" style={{ backgroundColor: "var(--sk-line)" }} />
             <Link
               href="/#projects"
@@ -284,6 +295,61 @@ export default function CaseStudyView({ slug }) {
             </div>
           </div>
         </Reveal>
+
+        {/* Next / Previous Case Study Switcher */}
+        {prevStudy && nextStudy && (
+          <Reveal delay={0.18} className="mt-10">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Link
+                href={makeWorkHref(prevSlug)}
+                className="sk-card group flex items-center justify-between gap-4 rounded-[18px] p-5 transition hover:-translate-y-0.5"
+              >
+                <div className="min-w-0">
+                  <div
+                    className="font-geist-mono inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.12em]"
+                    style={{ color: "var(--sk-fg-dim)" }}
+                  >
+                    <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
+                    <span>{lang === "en" ? "Previous Case Study" : "Case Study Sebelumnya"}</span>
+                  </div>
+                  <div
+                    className="mt-1.5 truncate text-[16px] font-semibold tracking-tight"
+                    style={{ color: "var(--sk-fg-strong)" }}
+                  >
+                    {prevStudy.name}
+                  </div>
+                  <div className="font-geist-mono mt-0.5 truncate text-[11px]" style={{ color: "var(--sk-fg-muted)" }}>
+                    {prevStudy.category}
+                  </div>
+                </div>
+              </Link>
+
+              <Link
+                href={makeWorkHref(nextSlug)}
+                className="sk-card group flex items-center justify-between gap-4 rounded-[18px] p-5 text-right transition hover:-translate-y-0.5"
+              >
+                <div className="min-w-0 flex-1">
+                  <div
+                    className="font-geist-mono inline-flex items-center justify-end gap-1.5 text-[10.5px] uppercase tracking-[0.12em]"
+                    style={{ color: "var(--sk-fg-dim)" }}
+                  >
+                    <span>{lang === "en" ? "Next Case Study" : "Case Study Berikutnya"}</span>
+                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+                  </div>
+                  <div
+                    className="mt-1.5 truncate text-[16px] font-semibold tracking-tight"
+                    style={{ color: "var(--sk-fg-strong)" }}
+                  >
+                    {nextStudy.name}
+                  </div>
+                  <div className="font-geist-mono mt-0.5 truncate text-[11px]" style={{ color: "var(--sk-fg-muted)" }}>
+                    {nextStudy.category}
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </Reveal>
+        )}
 
         {/* Footer Note + Navigation CTAs */}
         <div className="mt-10 flex flex-col items-start justify-between gap-6 border-t pt-8 sm:flex-row sm:items-center" style={{ borderColor: "var(--sk-line)" }}>

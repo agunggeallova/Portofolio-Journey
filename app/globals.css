@@ -89,18 +89,6 @@ a {
   }
 }
 
-/* background layers */
-.grid-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -2;
-  background-image: linear-gradient(rgba(200, 255, 92, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200, 255, 92, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 75%);
-}
-
 .grain-overlay {
   position: fixed;
   inset: 0;
@@ -153,10 +141,10 @@ a {
 }
 
 .eyebrow-dark {
-  color: #477218;
+  color: var(--sk-fg-dim);
 }
 .eyebrow-dark::before {
-  background: #477218;
+  background: var(--sk-fg-dim);
   box-shadow: none;
 }
 
@@ -874,4 +862,29 @@ a {
   box-shadow: var(--sk-dock-shadow);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+  body,
+  .sakelar-body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .cv-sheet {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+    --sk-bg: #ffffff;
+    --sk-surface: #f8f8f9;
+    --sk-fg: #18181b;
+    --sk-fg-strong: #000000;
+    --sk-fg-muted: #3f3f46;
+    --sk-fg-dim: #52525b;
+    --sk-line: #e4e4e7;
+    --sk-line-strong: #d4d4d8;
+  }
 }

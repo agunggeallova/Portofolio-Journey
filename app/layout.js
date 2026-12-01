@@ -2,7 +2,16 @@ import { Geist, Geist_Mono, Space_Grotesk, Manrope, DM_Mono } from "next/font/go
 import { Analytics } from "@vercel/analytics/react";
 import { LanguageProvider } from "../lib/LanguageContext";
 import { ThemeProvider } from "../components/sakelar/ThemeContext";
-import { site, linkedinUrl, mediumUrl, telegramUrl } from "../lib/site";
+import {
+  site,
+  linkedinUrl,
+  mediumUrl,
+  telegramUrl,
+  githubUrl,
+  youtubeUrl,
+  tiktokUrl,
+  instagramUrl,
+} from "../lib/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -72,8 +81,8 @@ export const metadata = {
     url: site.url,
     title,
     description,
-    locale: "en_US",
-    localeAlternate: ["id_ID"],
+    locale: "id_ID",
+    localeAlternate: ["en_US"],
     firstName: "Bagas Ady",
     lastName: "Santoso",
   },
@@ -106,7 +115,15 @@ const personSchema = {
     "@type": "PostalAddress",
     addressCountry: site.location,
   },
-  sameAs: [linkedinUrl, mediumUrl, telegramUrl, "https://github.com/agunggeallova"],
+  sameAs: [
+    linkedinUrl,
+    mediumUrl,
+    telegramUrl,
+    githubUrl,
+    youtubeUrl,
+    tiktokUrl,
+    instagramUrl,
+  ],
   knowsAbout: [
     "Web3",
     "Blockchain",
@@ -135,7 +152,7 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
-        <Analytics />
+        {Boolean(process.env.VERCEL) && <Analytics />}
       </body>
     </html>
   );

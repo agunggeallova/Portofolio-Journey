@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { MapPin, Sparkles, Terminal, Image as ImageIcon, Plus } from "lucide-react";
+import { MapPin, Sparkles, Terminal, Image as ImageIcon, Plus, ArrowUpRight } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { useLanguage } from "../../lib/LanguageContext";
 import { translations } from "../../lib/translations";
@@ -353,13 +354,25 @@ export default function AboutPortrait() {
 
         {/* 0xbagas 4 Expandable Journey & Story Panels (styled in Sakelar crisp bento cards) */}
         <Reveal delay={0.14} className="mt-16">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span
               className="font-geist-mono text-[11px] uppercase tracking-[0.14em]"
               style={{ color: "var(--sk-fg-dim)" }}
             >
               {t.panelsHint}
             </span>
+            <Link
+              href="/cv"
+              className="sk-press inline-flex items-center gap-1 rounded-full border px-3 py-1 font-geist-mono text-[10.5px] font-medium transition hover:opacity-85"
+              style={{
+                borderColor: "var(--sk-line-strong)",
+                backgroundColor: "var(--sk-surface)",
+                color: "var(--sk-fg)",
+              }}
+            >
+              <span>{lang === "en" ? "View CV / PDF" : "Lihat CV / PDF"}</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </Link>
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">

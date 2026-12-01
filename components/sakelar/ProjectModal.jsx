@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight, Code2, ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "../../lib/LanguageContext";
 
 export default function ProjectModal({
   project,
@@ -14,6 +15,7 @@ export default function ProjectModal({
   onNext,
   hasMultiple,
 }) {
+  const { lang } = useLanguage();
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e) => {
@@ -30,7 +32,14 @@ export default function ProjectModal({
   }, [project, onClose, onPrev, onNext]);
 
   const ctaText =
-    project?.liveLabel || (project?.isInternalLive ? "Baca Case Study" : "Buka Project");
+    project?.liveLabel ||
+    (project?.isInternalLive
+      ? lang === "en"
+        ? "Read Case Study"
+        : "Baca Case Study"
+      : lang === "en"
+        ? "Open Project"
+        : "Buka Project");
 
   return (
     <AnimatePresence>

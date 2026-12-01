@@ -5,17 +5,21 @@ import { motion } from "framer-motion";
 
 const LETTERS = ["B", "a", "g", "a", "s"];
 
-export default function BagasLogo({ size = "md" }) {
+export default function BagasLogo({
+  size = "md",
+  href = "#home",
+  compactOnMobile = false,
+}) {
   const [hovered, setHovered] = useState(false);
   const isSmall = size === "sm";
 
   return (
     <a
-      href="#home"
-      aria-label="Bagas | Kembali ke atas"
+      href={href}
+      aria-label="Bagas | Kembali ke beranda"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative inline-flex items-center gap-2.5 select-none focus:outline-none"
+      className="group relative inline-flex shrink-0 items-center gap-2.5 select-none focus:outline-none"
     >
       {/* Mini Isometric 3D Cube Mark matching the Hero 3D Cubes */}
       <motion.span
@@ -65,7 +69,9 @@ export default function BagasLogo({ size = "md" }) {
       </motion.span>
 
       {/* Kinetic Letter-by-Letter "Bagas" Wordmark with Wave Ripple & Hover Sweep */}
-      <span className="relative inline-flex items-baseline">
+      <span
+        className={`relative items-baseline ${compactOnMobile ? "hidden sm:inline-flex" : "inline-flex"}`}
+      >
         <span
           className={`inline-flex font-semibold tracking-[-0.045em] ${
             isSmall ? "text-[16px]" : "text-[19px]"

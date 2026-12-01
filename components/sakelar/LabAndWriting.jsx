@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, FlaskConical, BookOpen, Clock } from "lucide-react";
 import { Reveal, StaggerContainer, StaggerItem } from "./Reveal";
 import LiveStatusTerminal from "./LiveStatusTerminal";
@@ -153,7 +154,7 @@ export default function LabAndWriting() {
                       ))}
                     </div>
 
-                    <a
+                    <Link
                       href={exp.href}
                       className="sk-press mt-6 inline-flex items-center gap-2 self-start rounded-full px-4 py-2 font-geist-mono text-[11px] font-semibold tracking-[0.08em] transition hover:opacity-90"
                       style={{
@@ -163,7 +164,7 @@ export default function LabAndWriting() {
                     >
                       <span>{lab.launch}</span>
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>

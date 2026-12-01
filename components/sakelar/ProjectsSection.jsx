@@ -15,17 +15,22 @@ export default function ProjectsSection() {
   const [query, setQuery] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(null);
 
+  const localizedProjects = useMemo(() => {
+    if (lang !== "en") return projectsData;
+    return projectsData.map((p) => (p.en ? { ...p, ...p.en } : p));
+  }, [lang]);
+
   const categoryCounts = useMemo(() => {
-    const map = { All: projectsData.length };
-    for (const p of projectsData) {
+    const map = { All: localizedProjects.length };
+    for (const p of localizedProjects) {
       map[p.category] = (map[p.category] || 0) + 1;
     }
     return map;
-  }, []);
+  }, [localizedProjects]);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return projectsData.filter((p) => {
+    return localizedProjects.filter((p) => {
       const catMatch = activeCategory === "All" || p.category === activeCategory;
       if (!catMatch) return false;
       if (!q) return true;
@@ -36,7 +41,7 @@ export default function ProjectsSection() {
         p.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [activeCategory, query]);
+  }, [localizedProjects, activeCategory, query]);
 
   const selectedProject =
     selectedIdx !== null && filteredProjects[selectedIdx] ? filteredProjects[selectedIdx] : null;

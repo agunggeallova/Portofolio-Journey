@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Mail, Send, BookOpen, Copy, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, Mail, Send, BookOpen, Copy, Check, FileText, Sparkles } from "lucide-react";
 import { Reveal } from "./Reveal";
 import BagasLogo from "./BagasLogo";
+import InquiryModal from "./InquiryModal";
 import {
   site,
   linkedinUrl,
@@ -69,6 +71,7 @@ const VERIFIED_SOCIALS = [
 export default function ContactFooter() {
   const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -134,20 +137,34 @@ export default function ContactFooter() {
                 : "Santai aja buat ngobrol soal produk Web3, community growth, partnership, UI/UX, atau bikin website modern."}
             </p>
 
-            {/* Primary CTAs + 1-Click Copy Email */}
+            {/* Primary CTAs + Quick Brief + 1-Click Copy Email */}
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={telegramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => setInquiryOpen(true)}
                 className="sk-press inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13.5px] font-semibold transition hover:opacity-90"
                 style={{
                   backgroundColor: "var(--sk-btn-primary-bg)",
                   color: "var(--sk-btn-primary-fg)",
                 }}
               >
+                <Sparkles className="h-4 w-4" />
+                <span>{lang === "en" ? "Send Project Brief" : "Kirim Project Brief"}</span>
+              </button>
+
+              <a
+                href={telegramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sk-press inline-flex items-center gap-2 rounded-full border px-5 py-3 text-[13.5px] font-semibold transition hover:opacity-85"
+                style={{
+                  backgroundColor: "var(--sk-bg)",
+                  borderColor: "var(--sk-line-strong)",
+                  color: "var(--sk-fg)",
+                }}
+              >
                 <Send className="h-4 w-4" />
-                <span>Chat di Telegram</span>
+                <span>Telegram</span>
                 <ArrowUpRight className="h-4 w-4 opacity-75" />
               </a>
 
@@ -161,7 +178,7 @@ export default function ContactFooter() {
                 }}
               >
                 <Mail className="h-4 w-4" />
-                <span>{lang === "en" ? "Send Email" : "Kirim Email"}</span>
+                <span>{lang === "en" ? "Email" : "Kirim Email"}</span>
               </a>
 
               <button
@@ -177,7 +194,9 @@ export default function ContactFooter() {
                 {copied ? (
                   <>
                     <Check className="h-3.5 w-3.5" style={{ color: "var(--sk-fg-strong)" }} />
-                    <span style={{ color: "var(--sk-fg-strong)" }}>Email Tersalin!</span>
+                    <span style={{ color: "var(--sk-fg-strong)" }}>
+                      {lang === "en" ? "Copied!" : "Email Tersalin!"}
+                    </span>
                   </>
                 ) : (
                   <>
@@ -186,6 +205,19 @@ export default function ContactFooter() {
                   </>
                 )}
               </button>
+
+              <Link
+                href="/cv"
+                className="sk-press inline-flex items-center gap-2 rounded-full border px-4 py-3 font-geist-mono text-[12px] transition hover:opacity-85"
+                style={{
+                  backgroundColor: "var(--sk-bg)",
+                  borderColor: "var(--sk-line)",
+                  color: "var(--sk-fg)",
+                }}
+              >
+                <FileText className="h-3.5 w-3.5" />
+                <span>{lang === "en" ? "CV / Resume" : "Lihat CV"}</span>
+              </Link>
             </div>
 
             {/* Verified Social Channel Pills */}
@@ -243,9 +275,14 @@ export default function ContactFooter() {
             <a href="#experience" className="opacity-80 transition hover:opacity-100">
               {lang === "en" ? "Career" : "Karier"}
             </a>
+            <Link href="/cv" className="opacity-80 transition hover:opacity-100">
+              CV
+            </Link>
           </div>
         </div>
       </div>
+
+      <InquiryModal open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </footer>
   );
 }

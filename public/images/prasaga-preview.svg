@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#0B0B0D"/>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#FFFFFF" fill-opacity="0.09"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <rect x="96" y="72" width="1088" height="576" rx="18" fill="#121215" stroke="#2A2A2F" stroke-width="1.5"/>
+  <line x1="96" y1="128" x2="1184" y2="128" stroke="#26262B" stroke-width="1.5"/>
+  <circle cx="132" cy="100" r="5" fill="#3A3A40"/>
+  <circle cx="152" cy="100" r="5" fill="#3A3A40"/>
+  <circle cx="172" cy="100" r="5" fill="#3A3A40"/>
+  <text x="208" y="105" fill="#8E8E95" font-family="monospace" font-size="14" letter-spacing="2">PRASAGA FOUNDATION // INDONESIA GROWTH HUB</text>
+  <rect x="1032" y="86" width="122" height="28" rx="14" fill="#1C1C20" stroke="#34343B"/>
+  <circle cx="1052" cy="100" r="3.5" fill="#EDEDED"/>
+  <text x="1064" y="105" fill="#EDEDED" font-family="monospace" font-size="12" letter-spacing="1.2">LAYER-1</text>
+
+  <!-- Hero Title Card -->
+  <rect x="136" y="162" width="1008" height="156" rx="14" fill="#16161A" stroke="#26262C"/>
+  <text x="172" y="206" fill="#7D7D85" font-family="monospace" font-size="12" letter-spacing="1.8">ECOSYSTEM EXPANSION · REGIONAL HUB</text>
+  <text x="172" y="262" fill="#FFFFFF" font-family="sans-serif" font-size="40" font-weight="700">PraSaga Foundation Indonesia</text>
+  <text x="172" y="294" fill="#A1A1AA" font-family="sans-serif" font-size="16">Community Strategy · Localized Campaigns · Strategic Partnerships</text>
+
+  <!-- 3 Pillar Cards -->
+  <rect x="136" y="346" width="318" height="260" rx="14" fill="#151519" stroke="#26262C"/>
+  <text x="166" y="388" fill="#71717A" font-family="monospace" font-size="11.5" letter-spacing="1.4">01 · LOCALIZATION</text>
+  <text x="166" y="428" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="700">Campaigns &amp; AMA</text>
+  <text x="166" y="466" fill="#A1A1AA" font-family="sans-serif" font-size="14">Translating Layer-1 concepts</text>
+  <text x="166" y="490" fill="#A1A1AA" font-family="sans-serif" font-size="14">into clear regional narratives</text>
+  <rect x="166" y="534" width="160" height="36" rx="18" fill="#1F1F24" stroke="#34343B"/>
+  <text x="190" y="557" fill="#EDEDED" font-family="monospace" font-size="12">ID COMMUNITY</text>
+
+  <rect x="481" y="346" width="318" height="260" rx="14" fill="#151519" stroke="#26262C"/>
+  <text x="511" y="388" fill="#71717A" font-family="monospace" font-size="11.5" letter-spacing="1.4">02 · PARTNERSHIPS</text>
+  <text x="511" y="428" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="700">Ecosystem Collab</text>
+  <text x="511" y="466" fill="#A1A1AA" font-family="sans-serif" font-size="14">Connecting Web3 communities,</text>
+  <text x="511" y="490" fill="#A1A1AA" font-family="sans-serif" font-size="14">creators &amp; partner builders</text>
+  <rect x="511" y="534" width="160" height="36" rx="18" fill="#1F1F24" stroke="#34343B"/>
+  <text x="538" y="557" fill="#EDEDED" font-family="monospace" font-size="12">STRATEGIC OPS</text>
+
+  <rect x="826" y="346" width="318" height="260" rx="14" fill="#151519" stroke="#26262C"/>
+  <text x="856" y="388" fill="#71717A" font-family="monospace" font-size="11.5" letter-spacing="1.4">03 · ACTIVATION</text>
+  <text x="856" y="428" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="700">Events &amp; Growth</text>
+  <text x="856" y="466" fill="#A1A1AA" font-family="sans-serif" font-size="14">Consistent momentum via</text>
+  <text x="856" y="490" fill="#A1A1AA" font-family="sans-serif" font-size="14">community quests &amp; meetups</text>
+  <rect x="856" y="534" width="160" height="36" rx="18" fill="#EDEDED"/>
+  <text x="886" y="557" fill="#0B0B0D" font-family="monospace" font-size="12" font-weight="700">2025 - 2026</text>
+</svg>

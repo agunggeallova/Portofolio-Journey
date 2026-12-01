@@ -7,6 +7,16 @@ const nextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/scanner.html",
+        destination: "/lab/scanner",
+        permanent: true,
+      },
+      {
+        source: "/market.html",
+        destination: "/lab/market",
+        permanent: true,
+      },
     ];
   },
   async headers() {

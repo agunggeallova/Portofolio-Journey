@@ -4,8 +4,10 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Maximize2, Code2 } from "lucide-react";
+import { useLanguage } from "../../lib/LanguageContext";
 
 export default function ProjectCard({ project, onPreview, isHeroCard = false }) {
+  const { lang } = useLanguage();
   const [imgError, setImgError] = useState(false);
   const [spot, setSpot] = useState({ x: 0, y: 0, active: false });
   const cardRef = useRef(null);
@@ -21,7 +23,14 @@ export default function ProjectCard({ project, onPreview, isHeroCard = false }) 
   };
 
   const ctaText =
-    project.liveLabel || (project.isInternalLive ? "Baca Case Study" : "Buka Project");
+    project.liveLabel ||
+    (project.isInternalLive
+      ? lang === "en"
+        ? "Read Case Study"
+        : "Baca Case Study"
+      : lang === "en"
+        ? "Open Project"
+        : "Buka Project");
 
   return (
     <motion.article
@@ -122,7 +131,7 @@ export default function ProjectCard({ project, onPreview, isHeroCard = false }) 
         <div className="pointer-events-none absolute bottom-3 right-3 z-[2] translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/75 px-3 py-1.5 text-[11px] font-medium text-white shadow-lg backdrop-blur-md">
             <Maximize2 className="h-3 w-3" />
-            <span>Perbesar</span>
+            <span>{lang === "en" ? "Enlarge" : "Perbesar"}</span>
           </span>
         </div>
       </button>

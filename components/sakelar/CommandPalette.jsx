@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -19,6 +20,7 @@ import {
   Copy,
   Check,
   Languages,
+  FileText,
 } from "lucide-react";
 import { useTheme } from "./ThemeContext";
 import { useLanguage } from "../../lib/LanguageContext";
@@ -33,6 +35,7 @@ import {
 } from "../../lib/site";
 
 export default function CommandPalette({ open, onClose }) {
+  const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang } = useLanguage();
   const [query, setQuery] = useState("");
@@ -166,21 +169,31 @@ export default function CommandPalette({ open, onClose }) {
       {
         id: "scanner",
         group: "0xLab Live Apps",
-        label: "Open EVM Contract Scanner",
-        icon: ArrowUpRight,
+        label: lang === "en" ? "Open EVM Contract Scanner" : "Buka EVM Contract Scanner",
+        icon: FlaskConical,
         onSelect: () => {
           onClose();
-          window.open("/scanner.html", "_blank", "noopener,noreferrer");
+          router.push("/lab/scanner");
         },
       },
       {
         id: "market",
         group: "0xLab Live Apps",
-        label: "Open Crypto Market Terminal",
-        icon: ArrowUpRight,
+        label: lang === "en" ? "Open Crypto Market Terminal" : "Buka Crypto Market Terminal",
+        icon: FlaskConical,
         onSelect: () => {
           onClose();
-          window.open("/market.html", "_blank", "noopener,noreferrer");
+          router.push("/lab/market");
+        },
+      },
+      {
+        id: "cv",
+        group: lang === "en" ? "Quick Actions" : "Aksi Cepat",
+        label: lang === "en" ? "Open CV / Media Kit (/cv)" : "Buka CV / Media Kit (/cv)",
+        icon: FileText,
+        onSelect: () => {
+          onClose();
+          router.push("/cv");
         },
       },
       {
@@ -259,7 +272,7 @@ export default function CommandPalette({ open, onClose }) {
         },
       },
     ],
-    [lang, theme, copied, onClose, toggleTheme, setLang]
+    [lang, theme, copied, onClose, toggleTheme, setLang, router]
   );
 
   const filtered = useMemo(() => {
