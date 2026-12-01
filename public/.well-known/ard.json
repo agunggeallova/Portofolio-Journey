@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "name": "Bagas Ady Santoso (0xbagas) Portfolio",
+  "description": "Personal portfolio, case studies, CV/media kit, and interactive 0xLab Web3 tools by Bagas Ady Santoso.",
+  "url": "https://www.0xbagas.web.id",
+  "discovery": {
+    "llms_txt": "https://www.0xbagas.web.id/llms.txt",
+    "llms_full_txt": "https://www.0xbagas.web.id/llms-full.txt",
+    "markdown_home": "https://www.0xbagas.web.id/index.md",
+    "sitemap": "https://www.0xbagas.web.id/sitemap.xml",
+    "robots": "https://www.0xbagas.web.id/robots.txt",
+    "security": "https://www.0xbagas.web.id/.well-known/security.txt"
+  },
+  "capabilities": {
+    "markdown_negotiation": true,
+    "ssr_html": true,
+    "structured_data": ["Person"]
+  },
+  "contact": {
+    "email": "agunggeallova@gmail.com",
+    "telegram": "https://t.me/bagasadys"
+  }
+}

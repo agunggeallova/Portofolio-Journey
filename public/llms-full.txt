@@ -1,0 +1,72 @@
+# Bagas Ady Santoso (0xbagas) - Full Profile & Portfolio Digest
+
+> Web3 product, crypto exchange operations, Indonesian community growth, protocol research, UI/UX, modern web development, and AI animation storytelling. Active in Web3 since 2017-2018 with 30+ projects handled.
+
+- Canonical URL: https://www.0xbagas.web.id
+- Location: Indonesia (UTC+7, Remote-Ready)
+- Contact Email: agunggeallova@gmail.com
+- Telegram: https://t.me/bagasadys
+
+## 1. About
+
+Bagas Ady Santoso (0xbagas) has been active in Web3 since 2017-2018. His work bridges product operations, crypto exchange infrastructure, community growth for the Indonesian market, protocol research, modern web engineering (Next.js, Tailwind CSS, WordPress), and 3D/AI animation storytelling.
+
+## 2. Selected Projects
+
+### PLUBIT Crypto Exchange (2025 - Present)
+- Role: Product & Exchange Operations
+- Scope: White-label exchange setup, platform & mobile app configuration, UI/UX improvements, pre-release feature QA, Broker Panel rollout, and Market Maker operations.
+- Case Study: https://www.0xbagas.web.id/work/plubit
+
+### Dungeon of Miners / DOM (2025 - Present)
+- Role: Web3 Product & Ecosystem
+- Scope: Telegram Mini App and Web3 idle-mining game on BNB Smart Chain with a 1B fixed DOM supply, 6 Halving eras, Pickaxe level progression, and automated on-chain withdrawals.
+- Live Website: https://www.dungeonofminers.xyz/
+- Case Study: https://www.0xbagas.web.id/work/dom
+
+### 0xLab Market & EVM Scanner (2025)
+- Role: Creator & Frontend Builder
+- Scope: Next.js + Serverless API Web3 tools combining GoPlus security signals, DexScreener liquidity data, and live crypto market tracking.
+- Scanner: https://www.0xbagas.web.id/lab/scanner
+- Market Terminal: https://www.0xbagas.web.id/lab/market
+- Source: https://github.com/agunggeallova/Portofolio-Journey
+
+### Gayain Nusantara Platform (2024 - 2025)
+- Role: Web Developer & UI/UX
+- Scope: Website architecture, curated trip catalog, and mobile-friendly booking flow.
+- Live Website: https://gayainnusantara.id
+
+### Krystal Multi-Chain Wallet (2023 - 2025)
+- Role: Advocate & DeFi Growth
+- Scope: Multi-chain DeFi wallet onboarding, swap & staking education, community engagement, and UX feedback for Indonesian users.
+- Live Website: https://krystal.app
+
+### PraSaga Foundation Indonesia (2025 - 2026)
+- Role: Community Growth Lead
+- Scope: Indonesian Layer-1 ecosystem expansion via localized campaigns, strategic partnerships, AMAs, and community events.
+- Live Website: https://www.prasaga.com
+
+### PAIO Community & Partnerships (2024 - Present)
+- Role: Founder & Community Lead
+- Scope: Web3 community focused on ecosystem discovery, partnership outreach, and joint campaigns.
+- Case Study: https://www.0xbagas.web.id/work/paio
+
+## 3. Experience Timeline
+
+- 2025 - 2026: PraSaga Foundation (Community Growth, Indonesia)
+- 2024 - 2025: Safle (Community Moderator)
+- 2023 - 2025: Krystal Wallet (Advocate)
+- 2023 - 2025: Cryptoiz Research (Author)
+- 2017 - 2023: Early Web3 Journey, TALAXEUM, Project Larix, Channels.finance, Taiko, InCrypto School
+
+## 4. AI Animation & Creator Channels
+
+- YouTube: https://www.youtube.com/@BagasAdy
+- TikTok: https://www.tiktok.com/@bgsadys
+- Instagram: https://www.instagram.com/bgsadys/
+
+## 5. FAQ
+
+- **What can Bagas help with?** Web3 product & exchange operations, modern websites & UI/UX (Next.js, Tailwind CSS, WordPress), Indonesian community growth & partnerships, protocol research, workflow automation, and AI animation.
+- **Availability:** Open to freelance builds, advisory, and remote full-time roles with Web3 product and growth teams.
+- **Fastest contact:** Telegram (@bagasadys) or email (agunggeallova@gmail.com).

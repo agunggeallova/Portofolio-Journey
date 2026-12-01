@@ -1,0 +1,33 @@
+# Bagas Ady Santoso (0xbagas)
+
+> Web3 product, crypto exchange operations, community growth, UI/UX, and frontend builder active since 2017-2018 with 30+ shipped projects across Indonesia and global Web3 ecosystems.
+
+## Core Pages
+
+- [Portfolio Home](https://www.0xbagas.web.id/): Main interactive portfolio showcasing selected Web3 products, AI animations, 0xLab tools, stack, and experience.
+- [Indonesian Home](https://www.0xbagas.web.id/id): Dedicated Indonesian landing page.
+- [CV & Media Kit](https://www.0xbagas.web.id/cv): Print-ready executive summary, career timeline (2017-present), and core capabilities.
+- [Markdown Twin](https://www.0xbagas.web.id/index.md): Plain-text Markdown representation of the homepage.
+- [Full LLM Digest](https://www.0xbagas.web.id/llms-full.txt): Extended structured profile, project breakdown, and FAQ for AI agents.
+
+## Case Studies
+
+- [PLUBIT Crypto Exchange](https://www.0xbagas.web.id/work/plubit): White-label crypto exchange setup, UI/UX, pre-release QA, Broker Panel, and Market Maker operations.
+- [Dungeon of Miners (DOM)](https://www.0xbagas.web.id/work/dom): Telegram Mini App and Web3 idle-mining game on BNB Smart Chain (1B fixed supply, 6 Halving eras).
+- [PAIO Community & Partnerships](https://www.0xbagas.web.id/work/paio): Web3 community focused on ecosystem discovery, strategic partnerships, and campaign execution.
+
+## 0xLab Interactive Tools
+
+- [EVM Contract Scanner](https://www.0xbagas.web.id/lab/scanner): Real-time EVM smart contract security check (GoPlus) paired with DexScreener liquidity and live charts.
+- [Crypto Market Terminal](https://www.0xbagas.web.id/lab/market): Live top-100 crypto market dashboard with interactive TradingView charts.
+
+## Verified Channels
+
+- Email: agunggeallova@gmail.com
+- Telegram: https://t.me/bagasadys
+- LinkedIn: https://id.linkedin.com/in/bagas-ady-santoso-b32a69182
+- GitHub: https://github.com/agunggeallova
+- Medium: https://medium.com/@bagasady
+- YouTube (AI Animation): https://www.youtube.com/@BagasAdy
+- TikTok: https://www.tiktok.com/@bgsadys
+- Instagram: https://www.instagram.com/bgsadys/
