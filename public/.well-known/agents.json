@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "site": "https://www.0xbagas.web.id",
+  "agents": [
+    {
+      "id": "0xbagas-mcp",
+      "name": "0xbagas Portfolio & 0xLab MCP",
+      "type": "mcp-streamable-http",
+      "endpoint": "https://www.0xbagas.web.id/api/mcp",
+      "well_known": "https://www.0xbagas.web.id/.well-known/mcp",
+      "auth": "none",
+      "docs": "https://www.0xbagas.web.id/auth.md"
+    },
+    {
+      "id": "0xlab-rest",
+      "name": "0xLab Public REST API",
+      "type": "openapi-3.1",
+      "spec": "https://www.0xbagas.web.id/openapi.json",
+      "auth": "none",
+      "docs": "https://www.0xbagas.web.id/auth.md"
+    }
+  ]
+}

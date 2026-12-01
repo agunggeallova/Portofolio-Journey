@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "provider": "Bagas Ady Santoso (0xbagas)",
+  "homepage": "https://www.0xbagas.web.id",
+  "services": [
+    {
+      "name": "0xbagas Portfolio MCP Server",
+      "protocol": "mcp",
+      "endpoint": "https://www.0xbagas.web.id/api/mcp",
+      "authentication": "public-read-only"
+    },
+    {
+      "name": "0xLab EVM Contract Scanner API",
+      "protocol": "rest",
+      "openapi": "https://www.0xbagas.web.id/openapi.json",
+      "endpoint": "https://www.0xbagas.web.id/api/scan",
+      "authentication": "public-read-only"
+    },
+    {
+      "name": "0xLab DEX Liquidity Lookup",
+      "protocol": "rest",
+      "openapi": "https://www.0xbagas.web.id/openapi.json",
+      "endpoint": "https://www.0xbagas.web.id/api/dex",
+      "authentication": "public-read-only"
+    },
+    {
+      "name": "0xLab Crypto Market Terminal API",
+      "protocol": "rest",
+      "openapi": "https://www.0xbagas.web.id/openapi.json",
+      "endpoint": "https://www.0xbagas.web.id/api/market",
+      "authentication": "public-read-only"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://www.0xbagas.web.id/api/mcp",
+      "service-desc": [
+        { "href": "https://www.0xbagas.web.id/openapi.json", "type": "application/json" }
+      ],
+      "service-doc": [
+        { "href": "https://www.0xbagas.web.id/auth.md", "type": "text/markdown" }
+      ],
+      "status": [
+        { "href": "https://www.0xbagas.web.id/api/market?limit=25", "type": "application/json" }
+      ]
+    },
+    {
+      "anchor": "https://www.0xbagas.web.id/api/scan",
+      "service-desc": [
+        { "href": "https://www.0xbagas.web.id/openapi.json", "type": "application/json" }
+      ],
+      "service-doc": [
+        { "href": "https://www.0xbagas.web.id/auth.md", "type": "text/markdown" }
+      ]
+    }
+  ]
+}

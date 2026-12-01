@@ -19,6 +19,14 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/.well-known/mcp",
+        destination: "/api/mcp",
+      },
+    ];
+  },
   async headers() {
     const csp = [
       "default-src 'self'",
@@ -58,9 +66,26 @@ const nextConfig = {
           {
             key: "Link",
             value:
-              '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </feed.xml>; rel="alternate"; type="application/rss+xml", </index.md>; rel="alternate"; type="text/markdown"',
+              '</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </feed.xml>; rel="alternate"; type="application/rss+xml", </index.md>; rel="alternate"; type="text/markdown", </openapi.json>; rel="service-desc"; type="application/json", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
           },
+          { key: "RateLimit-Limit", value: "60" },
+          { key: "RateLimit-Remaining", value: "59" },
+          { key: "RateLimit-Reset", value: "60" },
+          { key: "RateLimit-Policy", value: "60;w=60" },
         ],
+      },
+      {
+        source: "/api/(.*)",
+        headers: [
+          { key: "RateLimit-Limit", value: "60" },
+          { key: "RateLimit-Remaining", value: "59" },
+          { key: "RateLimit-Reset", value: "60" },
+          { key: "RateLimit-Policy", value: "60;w=60" },
+        ],
+      },
+      {
+        source: "/.well-known/api-catalog",
+        headers: [{ key: "Content-Type", value: "application/linkset+json; charset=utf-8" }],
       },
       {
         source: "/index.md",
@@ -68,6 +93,14 @@ const nextConfig = {
           { key: "Content-Type", value: "text/markdown; charset=utf-8" },
           { key: "Vary", value: "Accept" },
         ],
+      },
+      {
+        source: "/auth.md",
+        headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }],
+      },
+      {
+        source: "/terms-of-use.md",
+        headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }],
       },
       {
         source: "/llms.txt",

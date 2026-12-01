@@ -1,0 +1,268 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "0xbagas Portfolio & 0xLab Public API",
+    "version": "1.0.0",
+    "summary": "Public read-only Web3 intelligence endpoints, portfolio feeds, MCP server, and inquiry intake for www.0xbagas.web.id.",
+    "description": "Public endpoints backing 0xLab tools (EVM security scanner, DEX pool lookup, crypto market terminal), live social feeds, MCP JSON-RPC interface, and project brief submission.",
+    "contact": {
+      "name": "Bagas Ady Santoso",
+      "url": "https://www.0xbagas.web.id",
+      "email": "agunggeallova@gmail.com"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://www.0xbagas.web.id/terms-of-use.md"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://www.0xbagas.web.id",
+      "description": "Production deployment"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "ProblemError": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string", "example": "Alamat contract EVM tidak valid." }
+        },
+        "required": ["error"]
+      }
+    }
+  },
+  "paths": {
+    "/api/scan": {
+      "get": {
+        "operationId": "scanEvmContract",
+        "summary": "EVM Token Contract Security Check",
+        "description": "Queries GoPlus Security API for token tax, mintability, honeypot, and ownership signals.",
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["ethereum", "bsc", "polygon", "arbitrum", "base", "avalanche"],
+              "default": "ethereum"
+            },
+            "example": "ethereum"
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+            "example": "0x6982508145454ce325ddbe47a25d4ec3d2311933"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Token security report from GoPlus",
+            "content": {
+              "application/json": {
+                "example": {
+                  "data": {
+                    "token_name": "Pepe",
+                    "token_symbol": "PEPE",
+                    "buy_tax": "0",
+                    "sell_tax": "0",
+                    "is_honeypot": "0"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid contract address or unsupported chain",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ProblemError" },
+                "example": { "error": "Alamat contract EVM tidak valid." }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dex": {
+      "get": {
+        "operationId": "getDexLiquidityPair",
+        "summary": "DEX Pool & Liquidity Lookup",
+        "description": "Returns the highest-liquidity DexScreener trading pair for an EVM token contract.",
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "string", "default": "ethereum" },
+            "example": "ethereum"
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" },
+            "example": "0x6982508145454ce325ddbe47a25d4ec3d2311933"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Top liquidity DEX pair object",
+            "content": {
+              "application/json": {
+                "example": {
+                  "pair": {
+                    "chainId": "ethereum",
+                    "dexId": "uniswap",
+                    "priceUsd": "0.000004"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/market": {
+      "get": {
+        "operationId": "getCryptoMarketListings",
+        "summary": "Live Top Crypto Market Listings",
+        "description": "Fetches top cryptocurrencies by market cap from CoinMarketCap or CoinGecko fallback.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "enum": [25, 50, 100], "default": 100 },
+            "example": 100
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized list of crypto assets",
+            "content": {
+              "application/json": {
+                "example": {
+                  "source": "CoinGecko",
+                  "data": [
+                    { "cmc_rank": 1, "name": "Bitcoin", "symbol": "BTC" }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/medium": {
+      "get": {
+        "operationId": "listMediumArticles",
+        "summary": "Latest Research Articles (@bagasady)",
+        "responses": {
+          "200": {
+            "description": "Recent Medium research articles",
+            "content": {
+              "application/json": {
+                "example": { "articles": [] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/youtube": {
+      "get": {
+        "operationId": "listYoutubeAnimations",
+        "summary": "Latest AI Animation Videos (@BagasAdy)",
+        "responses": {
+          "200": {
+            "description": "Recent YouTube videos from @BagasAdy",
+            "content": {
+              "application/json": {
+                "example": { "videos": [] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mcp": {
+      "get": {
+        "operationId": "getMcpCapabilities",
+        "summary": "MCP Server Discovery Metadata",
+        "responses": {
+          "200": {
+            "description": "MCP server metadata and tool list",
+            "content": {
+              "application/json": {
+                "example": {
+                  "name": "0xbagas-portfolio-mcp",
+                  "protocolVersion": "2025-03-26"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "invokeMcpJsonRpc",
+        "summary": "Model Context Protocol JSON-RPC 2.0 Endpoint",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/list"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response",
+            "content": {
+              "application/json": {
+                "example": { "jsonrpc": "2.0", "id": 1, "result": { "tools": [] } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contact": {
+      "post": {
+        "operationId": "submitProjectBrief",
+        "summary": "Submit Collaboration or Project Brief",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "Alex",
+                "contact": "@alexweb3",
+                "scope": "Web3 Product & Ops",
+                "timeline": "Flexible",
+                "message": "Interested in collaborating on our Web3 launch."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Formatted brief confirmation",
+            "content": {
+              "application/json": {
+                "example": { "ok": true, "delivered": "handoff" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

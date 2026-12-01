@@ -1,0 +1,42 @@
+{
+  "name": "Bagas Ady Santoso (0xbagas)",
+  "description": "Web3 Product, Exchange Operations, Growth & Frontend Builder portfolio with read-only MCP & 0xLab EVM intelligence endpoints.",
+  "url": "https://www.0xbagas.web.id",
+  "version": "1.0.0",
+  "protocolVersion": "0.2.2",
+  "provider": {
+    "organization": "0xbagas",
+    "url": "https://www.0xbagas.web.id"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": ["none"],
+    "credentials": "Public read-only endpoints; no authentication required."
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/markdown", "application/json"],
+  "skills": [
+    {
+      "id": "get_profile",
+      "name": "Portfolio Profile Lookup",
+      "description": "Retrieve Bagas Ady Santoso background, Web3 experience since 2017, and verified contact channels.",
+      "tags": ["web3", "portfolio", "profile"]
+    },
+    {
+      "id": "list_projects",
+      "name": "Selected Projects Index",
+      "description": "Retrieve Web3, exchange, GameFi, and UI/UX projects and case studies.",
+      "tags": ["projects", "case-studies", "exchange", "gamefi"]
+    },
+    {
+      "id": "scan_evm_token",
+      "name": "0xLab EVM Security Check",
+      "description": "Run a real-time GoPlus token contract security inspection across 6 EVM networks.",
+      "tags": ["security", "evm", "onchain", "0xlab"]
+    }
+  ]
+}

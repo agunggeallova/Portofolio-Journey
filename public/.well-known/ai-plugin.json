@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "0xbagas Portfolio & 0xLab",
+  "name_for_model": "bagas_web3_portfolio_lab",
+  "description_for_human": "Explore Bagas Ady Santoso Web3 portfolio, case studies, and real-time 0xLab EVM scanner & crypto market endpoints.",
+  "description_for_model": "Read-only portfolio profile, project case studies (PLUBIT, Dungeon of Miners, PAIO), and live 0xLab EVM contract security scanner.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://www.0xbagas.web.id/openapi.json"
+  },
+  "logo_url": "https://www.0xbagas.web.id/icon.svg",
+  "contact_email": "agunggeallova@gmail.com",
+  "legal_info_url": "https://www.0xbagas.web.id/terms-of-use.md"
+}
