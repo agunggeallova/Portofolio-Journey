@@ -83,7 +83,7 @@ export default function LabAndWriting() {
           </p>
         </Reveal>
 
-        <StaggerContainer className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2">
+        <StaggerContainer className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           {lab.experiments.map((exp) => (
             <StaggerItem key={exp.name}>
               <article className="sk-card group flex h-full flex-col overflow-hidden rounded-[20px] p-2 transition-all duration-300 hover:-translate-y-1">

@@ -10,20 +10,20 @@ Web3 Product, Exchange Operations, Growth & Frontend Builder from Indonesia. Act
 ## Selected Work
 
 1. **PLUBIT Crypto Exchange** (2025 - Present) | Product & Exchange Operations
-   White-label exchange setup, UI/UX, pre-release feature testing, Broker Panel, and Market Maker operations.
-   [Read Case Study](https://www.0xbagas.web.id/work/plubit)
+   White-label exchange setup on plubit.io covering Spot, 150x Futures, Grid & Copy Trading, UI/UX, pre-release QA, Broker Center, and Market Maker operations.
+   [Visit Exchange](https://www.plubit.io/en_US) | [Read Case Study](https://www.0xbagas.web.id/work/plubit)
 
-2. **Dungeon of Miners (DOM)** (2025 - Present) | Web3 Product & Ecosystem
-   Telegram Mini App & Web3 idle-mining game on BNB Smart Chain with 1B fixed supply, 6 Halving eras, and automated on-chain withdrawals.
+2. **Dungeon of Miners (DOM)** (2025 - Present) | Builder · Web, Staking, Mini App & Game
+   Built the Landing Page Website, Staking Website, Frontend Telegram Mini App (Mine, Earn, Referral, BSC Withdraw), and 'Primal Dragon Arena' 32-bit arcade Game Mini App on BNB Smart Chain.
    [Visit Website](https://www.dungeonofminers.xyz/) | [Read Case Study](https://www.0xbagas.web.id/work/dom)
 
 3. **0xLab Market & EVM Scanner** (2025) | Creator & Frontend Builder
    Interactive Web3 tools combining GoPlus security signals, DexScreener liquidity, and live crypto market tracking.
    [EVM Scanner](https://www.0xbagas.web.id/lab/scanner) | [Market Terminal](https://www.0xbagas.web.id/lab/market)
 
-4. **Gayain Nusantara Platform** (2024 - 2025) | Web Developer & UI/UX
-   Travel platform web development, trip catalog, and responsive booking flow.
-   [Visit Website](https://gayainnusantara.id)
+4. **Gayain Nusantara Platform** (2024 - 2025) | Solo Fullstack & UI/UX Builder
+   Solo-built Next.js App Router travel platform with bilingual ID/EN switcher, destination filters, 4 service verticals, and WhatsApp booking flow.
+   [Visit Website](https://www.gayainnusantara.id/) | [Read Case Study](https://www.0xbagas.web.id/work/gayain)
 
 5. **Krystal Multi-Chain Wallet** (2023 - 2025) | Advocate & DeFi Growth
    DeFi wallet onboarding, swap & staking education, and Indonesian UX feedback.

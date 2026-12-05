@@ -6,8 +6,10 @@
     { "loc": "https://www.0xbagas.web.id/privacy", "priority": 0.4, "changefreq": "yearly" },
     { "loc": "https://www.0xbagas.web.id/work/plubit", "priority": 0.8, "changefreq": "yearly" },
     { "loc": "https://www.0xbagas.web.id/work/dom", "priority": 0.8, "changefreq": "yearly" },
+    { "loc": "https://www.0xbagas.web.id/work/gayain", "priority": 0.8, "changefreq": "yearly" },
     { "loc": "https://www.0xbagas.web.id/work/paio", "priority": 0.8, "changefreq": "yearly" },
     { "loc": "https://www.0xbagas.web.id/lab/scanner", "priority": 0.6, "changefreq": "weekly" },
-    { "loc": "https://www.0xbagas.web.id/lab/market", "priority": 0.6, "changefreq": "weekly" }
+    { "loc": "https://www.0xbagas.web.id/lab/market", "priority": 0.6, "changefreq": "weekly" },
+    { "loc": "https://www.0xbagas.web.id/lab/tokenomics", "priority": 0.6, "changefreq": "monthly" }
   ]
 }

@@ -789,6 +789,32 @@ a {
   transform: translateY(1px);
 }
 
+/* SVG stroke draw animation on tool card hover */
+@keyframes sk-stroke-draw {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.group:hover .sk-icon-draw svg path,
+.group:hover .sk-icon-draw svg circle,
+.group:hover .sk-icon-draw svg rect,
+.group:hover .sk-icon-draw svg ellipse,
+.group:hover .sk-icon-draw svg polyline {
+  stroke-dasharray: 64;
+  animation: sk-stroke-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .sk-icon-draw svg * {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
 
 /* Subtle metallic sheen sweep for animated Bagas logo */
 @keyframes sk-sheen {

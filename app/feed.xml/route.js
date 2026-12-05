@@ -10,11 +10,11 @@ const ITEMS = [
     pubDate: "2026-11-27T00:00:00.000Z",
   },
   {
-    title: "Dungeon of Miners (DOM) — Web3 GameFi & BNB Chain Ecosystem",
+    title: "Dungeon of Miners (DOM) — Web, Staking, Mini App & Primal Dragon Arena",
     link: `${site.url}/work/dom`,
     description:
-      "Telegram Mini App and Web3 idle-mining game on BNB Smart Chain featuring 1B fixed supply, 6 Halving eras, and automated on-chain withdrawals.",
-    pubDate: "2026-11-27T00:00:00.000Z",
+      "Built the Landing Page Website, Staking Website, Frontend Telegram Mini App, and 32-bit arcade Game Mini App 'Primal Dragon Arena' on BNB Smart Chain.",
+    pubDate: "2026-12-05T00:00:00.000Z",
   },
   {
     title: "PAIO Community & Partnerships — Web3 Ecosystem Growth",

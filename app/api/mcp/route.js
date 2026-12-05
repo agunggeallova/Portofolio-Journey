@@ -46,7 +46,7 @@ const TOOLS = [
       properties: {
         slug: {
           type: "string",
-          enum: ["plubit", "dom", "paio"],
+          enum: ["plubit", "dom", "gayain", "paio"],
           description: "Case study slug identifier.",
         },
         lang: {

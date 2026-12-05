@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, BookOpen, CheckCircle2, Sparkles } from "lucide-react";
 import { Reveal, StaggerContainer, StaggerItem } from "./Reveal";
 import { useLanguage } from "../../lib/LanguageContext";
@@ -14,8 +15,8 @@ const ROLES_DATA = {
       org: "PLUBIT & Dungeon of Miners",
       role: "Product & Exchange Operations",
       logo: "/logos/projects/plubit.webp",
-      desc: "Pegang pengembangan produk dan operasional harian crypto exchange dari nol: setup white-label, konfigurasi platform & aplikasi, UI/UX, testing fitur sebelum rilis, Broker Panel, operasional Market Maker, serta ekosistem GameFi DOM.",
-      tags: ["Exchange Ops", "Product", "UI/UX", "White Label", "Market Maker"],
+      desc: "Pegang pengembangan produk dan operasional crypto exchange plubit.io dari nol (white-label, UI/UX, pre-release QA, Broker Center, Market Maker), sekaligus bangun penuh ekosistem Dungeon of Miners: Landing Page, Staking Website, Telegram Mini App & Game Mini App Primal Dragon Arena.",
+      tags: ["Exchange Ops", "Product", "UI/UX", "Mini App", "GameFi"],
     },
     {
       id: "prasaga",
@@ -81,8 +82,8 @@ const ROLES_DATA = {
       org: "PLUBIT & Dungeon of Miners",
       role: "Product & Exchange Operations",
       logo: "/logos/projects/plubit.webp",
-      desc: "Managing end-to-end crypto exchange product and daily operations: white-label setup, platform & app configuration, UI/UX, pre-release QA testing, Broker Panel, Market Maker ops, alongside the DOM GameFi ecosystem.",
-      tags: ["Exchange Ops", "Product", "UI/UX", "White Label", "Market Maker"],
+      desc: "Managing end-to-end crypto exchange product & operations on plubit.io (white-label setup, UI/UX, pre-release QA, Broker Center, Market Maker), alongside building Dungeon of Miners end-to-end: Landing Page, Staking Website, Telegram Mini App & Primal Dragon Arena game.",
+      tags: ["Exchange Ops", "Product", "UI/UX", "Mini App", "GameFi"],
     },
     {
       id: "prasaga",
@@ -177,6 +178,17 @@ export default function ExperienceSection() {
   const { lang } = useLanguage();
   const roles = ROLES_DATA[lang] || ROLES_DATA.id;
   const models = COLLAB_MODELS[lang] || COLLAB_MODELS.id;
+  const timelineRef = useRef(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 65%"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    restDelta: 0.001,
+  });
 
   return (
     <section
@@ -237,38 +249,91 @@ export default function ExperienceSection() {
           </Reveal>
         </div>
 
-        {/* Modern Vertical Spine + Double-Bezel Specular Timeline Cards */}
-        <div className="relative mt-12">
-          {/* Vertical Timeline Rail (Desktop & Tablet) */}
-          <div
+        {/* Scroll-Linked SVG Spine + Double-Bezel Specular Timeline Cards */}
+        <div ref={timelineRef} className="relative mt-12">
+          {/* Scroll-Linked SVG Vertical Spine Track + Smooth Continuous Draw */}
+          <svg
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-6 left-[19px] top-6 hidden w-px sm:block"
-            style={{
-              background:
-                "linear-gradient(to bottom, var(--sk-fg-strong) 0%, var(--sk-line-strong) 25%, var(--sk-line) 88%, transparent 100%)",
-            }}
-          />
+            viewBox="0 0 4 100"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute bottom-6 left-[18px] top-6 hidden h-[calc(100%-48px)] w-[4px] overflow-hidden sm:block"
+          >
+            <line
+              x1="2"
+              y1="0"
+              x2="2"
+              y2="100"
+              stroke="var(--sk-line)"
+              strokeWidth="1.2"
+              strokeDasharray="3 4"
+              vectorEffect="non-scaling-stroke"
+            />
+            <motion.rect
+              x="1.15"
+              y="0"
+              width="1.7"
+              height="100"
+              fill="var(--sk-fg-strong)"
+              style={{
+                scaleY: prefersReduced ? 1 : smoothProgress,
+                transformOrigin: "50% 0%",
+              }}
+            />
+          </svg>
 
           <StaggerContainer className="grid gap-4 sm:gap-5" stagger={0.06}>
-            {roles.map((item) => (
+            {roles.map((item, roleIdx) => (
               <StaggerItem key={item.id}>
                 <div className="relative sm:pl-14">
-                  {/* Timeline Node Indicator */}
-                  <span
+                  {/* Drawn SVG Node Ring */}
+                  <svg
                     aria-hidden="true"
-                    className="absolute left-[11px] top-7 hidden h-[17px] w-[17px] items-center justify-center rounded-full border sm:flex"
-                    style={{
-                      borderColor: item.active ? "var(--sk-fg-strong)" : "var(--sk-line-strong)",
-                      backgroundColor: "var(--sk-bg)",
-                    }}
+                    viewBox="0 0 24 24"
+                    className="pointer-events-none absolute left-[8px] top-6 z-[2] hidden h-[24px] w-[24px] sm:block"
                   >
-                    <span
-                      className={`h-[7px] w-[7px] rounded-full ${item.active ? "pulse-dot" : ""}`}
-                      style={{
-                        backgroundColor: item.active ? "var(--sk-fg-strong)" : "var(--sk-fg-dim)",
-                      }}
+                    <circle cx="12" cy="12" r="9" fill="var(--sk-bg)" />
+                    <motion.circle
+                      cx="12"
+                      cy="12"
+                      r="8.5"
+                      fill="none"
+                      stroke={item.active ? "var(--sk-fg-strong)" : "var(--sk-line-strong)"}
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true, amount: 0.6 }}
+                      transition={{ duration: 0.65, delay: roleIdx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     />
-                  </span>
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="3.2"
+                      fill={item.active ? "var(--sk-fg-strong)" : "var(--sk-fg-dim)"}
+                      className={item.active ? "pulse-dot" : ""}
+                    />
+                  </svg>
+
+                  {/* Drawn SVG Horizontal Branch Connector to Card */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 4"
+                    className="pointer-events-none absolute left-[32px] top-[34px] hidden h-[4px] w-[24px] sm:block"
+                  >
+                    <motion.line
+                      x1="0"
+                      y1="2"
+                      x2="24"
+                      y2="2"
+                      stroke={item.active ? "var(--sk-fg-strong)" : "var(--sk-line-strong)"}
+                      strokeWidth="1.3"
+                      strokeLinecap="round"
+                      initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                      whileInView={{ pathLength: 1 }}
+                      viewport={{ once: true, amount: 0.6 }}
+                      transition={{ duration: 0.45, delay: 0.1 + roleIdx * 0.05, ease: "easeOut" }}
+                    />
+                  </svg>
 
                   {/* Double-Bezel Specular Role Card */}
                   <motion.article

@@ -10,6 +10,7 @@ import TechStackShowcase from "../components/sakelar/TechStackShowcase";
 import ExperienceSection from "../components/sakelar/ExperienceSection";
 import FaqAndStatements from "../components/sakelar/FaqAndStatements";
 import ContactFooter from "../components/sakelar/ContactFooter";
+import FloatingScrollTop from "../components/sakelar/FloatingScrollTop";
 import CursorGlow from "../components/CursorGlow";
 
 export default function Home() {
@@ -36,6 +37,7 @@ export default function Home() {
         <FaqAndStatements />
       </main>
       <ContactFooter />
+      <FloatingScrollTop />
     </div>
   );
 }

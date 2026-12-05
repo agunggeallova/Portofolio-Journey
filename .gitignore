@@ -13,3 +13,6 @@
 .DS_Store
 *.log
 npm-debug.log*
+
+# raw local project screenshots (optimized .webp assets live in public/images/)
+/Project List/

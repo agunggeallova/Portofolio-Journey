@@ -187,6 +187,16 @@ export default function CommandPalette({ open, onClose }) {
         },
       },
       {
+        id: "tokenomics",
+        group: "0xLab Live Apps",
+        label: lang === "en" ? "Open Tokenomics & Halving Lab" : "Buka Tokenomics & Halving Lab",
+        icon: FlaskConical,
+        onSelect: () => {
+          onClose();
+          router.push("/lab/tokenomics");
+        },
+      },
+      {
         id: "cv",
         group: lang === "en" ? "Quick Actions" : "Aksi Cepat",
         label: lang === "en" ? "Open CV / Media Kit (/cv)" : "Buka CV / Media Kit (/cv)",

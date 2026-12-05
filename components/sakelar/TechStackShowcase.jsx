@@ -550,7 +550,7 @@ export default function TechStackShowcase() {
                     </ul>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between pt-2">
+                  <div className="mt-5 flex items-center justify-between gap-2 pt-2">
                     <span
                       className="font-geist-mono text-[11px]"
                       style={{ color: "var(--sk-fg-dim)" }}
@@ -565,6 +565,80 @@ export default function TechStackShowcase() {
                       <span>{lang === "en" ? "Discuss scope" : "Ngobrol yuk"}</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </a>
+                  </div>
+
+                  {/* Animated Architectural SVG Process Flow */}
+                  <div
+                    className="mt-4 rounded-[12px] border px-3.5 py-3"
+                    style={{
+                      borderColor: "var(--sk-line)",
+                      backgroundColor: "var(--sk-bg)",
+                    }}
+                  >
+                    <svg
+                      viewBox="0 0 360 36"
+                      className="h-8 w-full overflow-visible"
+                      aria-hidden="true"
+                    >
+                      <line
+                        x1="28"
+                        y1="11"
+                        x2="332"
+                        y2="11"
+                        stroke="var(--sk-line)"
+                        strokeWidth="1.2"
+                        strokeDasharray="3 4"
+                      />
+                      <motion.line
+                        x1="28"
+                        y1="11"
+                        x2="332"
+                        y2="11"
+                        stroke="var(--sk-fg-strong)"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        initial={{ pathLength: 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                      {[
+                        { x: 28, label: "RESEARCH" },
+                        { x: 129, label: "DESIGN" },
+                        { x: 231, label: "BUILD" },
+                        { x: 332, label: "SHIP" },
+                      ].map((node, nIdx) => (
+                        <g key={node.label}>
+                          <circle cx={node.x} cy="11" r="6" fill="var(--sk-bg)" />
+                          <motion.circle
+                            cx={node.x}
+                            cy="11"
+                            r="4.5"
+                            fill="none"
+                            stroke="var(--sk-fg-strong)"
+                            strokeWidth="1.4"
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{
+                              duration: 0.45,
+                              delay: 0.15 + nIdx * 0.16,
+                              ease: "easeOut",
+                            }}
+                          />
+                          <circle cx={node.x} cy="11" r="1.6" fill="var(--sk-fg-strong)" />
+                          <text
+                            x={node.x}
+                            y="30"
+                            textAnchor="middle"
+                            fill="var(--sk-fg-dim)"
+                            fontSize="8"
+                            letterSpacing="0.9"
+                            className="font-geist-mono"
+                          >
+                            {node.label}
+                          </text>
+                        </g>
+                      ))}
+                    </svg>
                   </div>
                 </div>
               </motion.div>
@@ -590,7 +664,7 @@ export default function TechStackShowcase() {
                 <StaggerItem key={tech.name}>
                   <div className="sk-card group flex h-full flex-col justify-between rounded-[16px] p-4 transition-all duration-200 hover:-translate-y-1">
                     <div
-                      className="flex h-10 w-10 items-center justify-center rounded-[11px] border transition-transform duration-300 group-hover:scale-105"
+                      className="sk-icon-draw flex h-10 w-10 items-center justify-center rounded-[11px] border transition-transform duration-300 group-hover:scale-105"
                       style={{
                         borderColor: "var(--sk-line-strong)",
                         backgroundColor: "var(--sk-bg)",

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Mail, Send, BookOpen, Copy, Check, FileText, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Mail, Send, BookOpen, Copy, Check, FileText, Sparkles, Clock } from "lucide-react";
 import { Reveal } from "./Reveal";
 import BagasLogo from "./BagasLogo";
 import InquiryModal from "./InquiryModal";
@@ -72,6 +73,30 @@ export default function ContactFooter() {
   const { lang } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [wibTime, setWibTime] = useState("");
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date());
+        setWibTime(formatted);
+      } catch {
+        setWibTime("");
+      }
+    };
+    const initial = setTimeout(updateClock, 0);
+    const interval = setInterval(updateClock, 30_000);
+    return () => {
+      clearTimeout(initial);
+      clearInterval(interval);
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -88,20 +113,36 @@ export default function ContactFooter() {
       <div className="sk-container py-20 sm:py-[120px]">
         <Reveal>
           <div className="sk-card relative overflow-hidden rounded-[28px] px-6 py-16 text-center sm:px-12 sm:py-24">
-            <span
-              className="font-geist-mono inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[10.5px] uppercase tracking-[0.14em]"
-              style={{
-                borderColor: "var(--sk-line-strong)",
-                backgroundColor: "var(--sk-bg)",
-                color: "var(--sk-fg-muted)",
-              }}
-            >
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <span
-                className="h-1.5 w-1.5 rounded-full pulse-dot"
-                style={{ backgroundColor: "var(--sk-fg-strong)" }}
-              />
-              {lang === "en" ? "GET IN TOUCH" : "HUBUNGI SAYA"}
-            </span>
+                className="font-geist-mono inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[10.5px] uppercase tracking-[0.14em]"
+                style={{
+                  borderColor: "var(--sk-line-strong)",
+                  backgroundColor: "var(--sk-bg)",
+                  color: "var(--sk-fg-muted)",
+                }}
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full pulse-dot"
+                  style={{ backgroundColor: "var(--sk-fg-strong)" }}
+                />
+                {lang === "en" ? "OPEN FOR WORK · GET IN TOUCH" : "OPEN KOLABORASI · HUBUNGI SAYA"}
+              </span>
+
+              {wibTime && (
+                <span
+                  className="font-geist-mono inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10.5px] tracking-[0.08em]"
+                  style={{
+                    borderColor: "var(--sk-line)",
+                    backgroundColor: "var(--sk-surface)",
+                    color: "var(--sk-fg-dim)",
+                  }}
+                >
+                  <Clock className="h-3 w-3" />
+                  <span>WIB {wibTime} (UTC+7)</span>
+                </span>
+              )}
+            </div>
 
             <h2
               className="mx-auto mt-6 max-w-[680px] text-balance font-medium tracking-[-0.04em]"
@@ -114,15 +155,69 @@ export default function ContactFooter() {
               {lang === "en" ? (
                 <>
                   Have something worth building?
-                  <span className="block" style={{ color: "var(--sk-fg-dim)" }}>
+                  <span className="relative mt-1 inline-block pb-2" style={{ color: "var(--sk-fg-dim)" }}>
                     Let&apos;s make it real.
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 320 14"
+                      fill="none"
+                      className="pointer-events-none absolute -bottom-1 left-0 h-3 w-full overflow-visible"
+                    >
+                      <motion.path
+                        d="M4 9 Q 160 2, 316 8"
+                        stroke="var(--sk-fg-strong)"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                      <motion.path
+                        d="M36 13 Q 175 8, 286 12"
+                        stroke="var(--sk-fg-dim)"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </svg>
                   </span>
                 </>
               ) : (
                 <>
                   Ada ide atau project seru?
-                  <span className="block" style={{ color: "var(--sk-fg-dim)" }}>
+                  <span className="relative mt-1 inline-block pb-2" style={{ color: "var(--sk-fg-dim)" }}>
                     Yuk kita bangun bareng.
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 320 14"
+                      fill="none"
+                      className="pointer-events-none absolute -bottom-1 left-0 h-3 w-full overflow-visible"
+                    >
+                      <motion.path
+                        d="M4 9 Q 160 2, 316 8"
+                        stroke="var(--sk-fg-strong)"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                      <motion.path
+                        d="M36 13 Q 175 8, 286 12"
+                        stroke="var(--sk-fg-dim)"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                        whileInView={{ pathLength: 1 }}
+                        viewport={{ once: true, amount: 0.6 }}
+                        transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </svg>
                   </span>
                 </>
               )}
@@ -242,6 +337,40 @@ export default function ContactFooter() {
                   </a>
                 );
               })}
+            </div>
+
+            {/* Subtle Hand-Drawn 0xBagas Architectural Monogram Signature */}
+            <div className="mt-8 flex justify-center">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 180 40"
+                fill="none"
+                className="h-8 w-36 opacity-65"
+              >
+                {/* Stylized geometric '0x' + sweeping script flourish */}
+                <motion.path
+                  d="M22 28 C12 28, 12 10, 24 10 C35 10, 35 28, 22 28 Z M42 13 L56 27 M56 13 L42 27"
+                  stroke="var(--sk-fg-strong)"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.7 }}
+                  transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
+                />
+                <motion.path
+                  d="M68 25 C72 10, 82 9, 80 25 C79 30, 92 14, 96 24 C100 16, 112 16, 113 24 C115 28, 127 16, 130 23 C136 28, 150 22, 166 20"
+                  stroke="var(--sk-fg-dim)"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true, amount: 0.7 }}
+                  transition={{ duration: 1.15, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </svg>
             </div>
           </div>
         </Reveal>

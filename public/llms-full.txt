@@ -15,12 +15,13 @@ Bagas Ady Santoso (0xbagas) has been active in Web3 since 2017-2018. His work br
 
 ### PLUBIT Crypto Exchange (2025 - Present)
 - Role: Product & Exchange Operations
-- Scope: White-label exchange setup, platform & mobile app configuration, UI/UX improvements, pre-release feature QA, Broker Panel rollout, and Market Maker operations.
+- Scope: White-label exchange setup on plubit.io covering Spot Trading, 150x Perpetual Futures, Grid Trading, Copy Trading, Fiat Card/OTC rails, mobile app configuration, UI/UX, pre-release QA, Broker Center rollout, and Market Maker operations.
+- Live Website: https://www.plubit.io/en_US
 - Case Study: https://www.0xbagas.web.id/work/plubit
 
 ### Dungeon of Miners / DOM (2025 - Present)
-- Role: Web3 Product & Ecosystem
-- Scope: Telegram Mini App and Web3 idle-mining game on BNB Smart Chain with a 1B fixed DOM supply, 6 Halving eras, Pickaxe level progression, and automated on-chain withdrawals.
+- Role: Builder (Web, Staking, Mini App & Game)
+- Scope: Built the official Landing Page Website (dungeonofminers.xyz), BEP-20 Staking Website, Frontend Telegram Mini App (Live Mining Vault, 7-day Daily Check-in & Quests, Tiered Referral, BEP-20 Withdraw), and the 32-bit arcade fighting Game Mini App 'Primal Dragon Arena' (4-Limb Combat Engine, 12 Primal Dragons, Wave Survival, 2P Local PvP & Story Ladder).
 - Live Website: https://www.dungeonofminers.xyz/
 - Case Study: https://www.0xbagas.web.id/work/dom
 
@@ -32,9 +33,10 @@ Bagas Ady Santoso (0xbagas) has been active in Web3 since 2017-2018. His work br
 - Source: https://github.com/agunggeallova/Portofolio-Journey
 
 ### Gayain Nusantara Platform (2024 - 2025)
-- Role: Web Developer & UI/UX
-- Scope: Website architecture, curated trip catalog, and mobile-friendly booking flow.
-- Live Website: https://gayainnusantara.id
+- Role: Solo Fullstack & UI/UX Builder
+- Scope: Solo-built Next.js App Router website with ID/EN toggle, destination/trip search filter, 4 core verticals (Open Trip, Private Trip, Island Resort, Corporate Gathering), itinerary & availability details, and WhatsApp-first booking flow.
+- Live Website: https://www.gayainnusantara.id/
+- Case Study: https://www.0xbagas.web.id/work/gayain
 
 ### Krystal Multi-Chain Wallet (2023 - 2025)
 - Role: Advocate & DeFi Growth

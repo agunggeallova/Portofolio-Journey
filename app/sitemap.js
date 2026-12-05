@@ -70,5 +70,11 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 0.6,
     },
+    {
+      url: `${site.url}/lab/tokenomics`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 }

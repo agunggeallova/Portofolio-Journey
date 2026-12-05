@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight, Code2, ChevronLeft, ChevronRight } from "lucide-react";
@@ -16,6 +16,13 @@ export default function ProjectModal({
   hasMultiple,
 }) {
   const { lang } = useLanguage();
+  const [gallerySelection, setGallerySelection] = useState({ id: null, idx: 0 });
+  const slides = project?.gallery?.length ? project.gallery : null;
+  const activeSlideIdx =
+    slides && gallerySelection.id === project?.id && gallerySelection.idx < slides.length
+      ? gallerySelection.idx
+      : 0;
+  const activeSlide = slides ? slides[activeSlideIdx] : null;
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e) => {
@@ -145,7 +152,36 @@ export default function ProjectModal({
 
             {/* Full 16:9 Visual Stage */}
             <div className="relative aspect-video w-full overflow-hidden bg-[#0c0c0e]">
-              {project.imageStyle === "logo-showcase" ? (
+              {activeSlide ? (
+                activeSlide.aspect === "mobile" ? (
+                  <div className="relative flex h-full w-full items-center justify-center bg-[#09090b] p-4 sm:p-6">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-25"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(rgba(255,255,255,0.16) 1px, transparent 1px)",
+                        backgroundSize: "20px 20px",
+                      }}
+                    />
+                    <div className="relative z-[1] h-full overflow-hidden rounded-[22px] border border-white/15 bg-black shadow-2xl">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={activeSlide.src}
+                        alt={`${project.title} - ${activeSlide.label}`}
+                        className="h-full w-auto object-contain"
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={activeSlide.src}
+                    alt={`${project.title} - ${activeSlide.label}`}
+                    className="h-full w-full object-cover"
+                  />
+                )
+              ) : project.imageStyle === "logo-showcase" ? (
                 <div className="relative flex h-full w-full flex-col items-center justify-center bg-[#0e0e11] p-10">
                   <div
                     aria-hidden="true"
@@ -176,6 +212,33 @@ export default function ProjectModal({
                 />
               )}
             </div>
+
+            {/* Optional Multi-Screen Gallery Switcher Bar */}
+            {slides && (
+              <div
+                className="flex flex-wrap items-center gap-1.5 border-t px-4 py-2.5 sm:px-6"
+                style={{ borderColor: "var(--sk-line)", backgroundColor: "var(--sk-bg)" }}
+              >
+                {slides.map((slide, sIdx) => {
+                  const isActive = sIdx === activeSlideIdx;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setGallerySelection({ id: project.id, idx: sIdx })}
+                      className="sk-press rounded-full border px-3 py-1 font-geist-mono text-[10.5px] font-medium transition"
+                      style={{
+                        borderColor: isActive ? "var(--sk-fg-strong)" : "var(--sk-line)",
+                        backgroundColor: isActive ? "var(--sk-btn-primary-bg)" : "var(--sk-surface)",
+                        color: isActive ? "var(--sk-btn-primary-fg)" : "var(--sk-fg-muted)",
+                      }}
+                    >
+                      {lang === "en" ? slide.enLabel || slide.label : slide.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Bottom Editorial Info Dock (Strict Verified Links Only) */}
             <div

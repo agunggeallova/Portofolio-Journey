@@ -12,14 +12,16 @@
 
 ## Case Studies
 
-- [PLUBIT Crypto Exchange](https://www.0xbagas.web.id/work/plubit): White-label crypto exchange setup, UI/UX, pre-release QA, Broker Panel, and Market Maker operations.
-- [Dungeon of Miners (DOM)](https://www.0xbagas.web.id/work/dom): Telegram Mini App and Web3 idle-mining game on BNB Smart Chain (1B fixed supply, 6 Halving eras).
+- [PLUBIT Crypto Exchange](https://www.0xbagas.web.id/work/plubit): White-label crypto exchange setup (plubit.io), Spot/150x Futures/Grid/Copy Trading, UI/UX, pre-release QA, Broker Center, and Market Maker operations.
+- [Dungeon of Miners (DOM)](https://www.0xbagas.web.id/work/dom): Built the Landing Page Website, Staking Website, Frontend Telegram Mini App, and 'Primal Dragon Arena' 32-bit arcade Game Mini App on BNB Smart Chain.
+- [Gayain Nusantara Platform](https://www.0xbagas.web.id/work/gayain): Solo-built Next.js App Router bilingual travel platform (gayainnusantara.id) with search filtering, 4 trip verticals, and WhatsApp booking.
 - [PAIO Community & Partnerships](https://www.0xbagas.web.id/work/paio): Web3 community focused on ecosystem discovery, strategic partnerships, and campaign execution.
 
 ## 0xLab Interactive Tools
 
 - [EVM Contract Scanner](https://www.0xbagas.web.id/lab/scanner): Real-time EVM smart contract security check (GoPlus) paired with DexScreener liquidity and live charts.
 - [Crypto Market Terminal](https://www.0xbagas.web.id/lab/market): Live top-100 crypto market dashboard with interactive TradingView charts.
+- [Tokenomics & Halving Simulator](https://www.0xbagas.web.id/lab/tokenomics): Interactive FDV, TGE circulating unlock, linear vesting & shared-pool Halving era calculator.
 
 ## Verified Channels
 

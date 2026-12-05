@@ -149,6 +149,105 @@ export default function CaseStudyView({ slug }) {
           </div>
         </Reveal>
 
+        {/* Optional Real UI & Product Screenshot Showcase */}
+        {study.screenshots && (
+          <Reveal delay={0.1} className="mt-8 space-y-6">
+            {/* Widescreen Showcase */}
+            <div className="sk-card rounded-[22px] p-6 sm:p-8">
+              <div
+                className="font-geist-mono text-[11px] uppercase tracking-[0.14em]"
+                style={{ color: "var(--sk-fg-dim)" }}
+              >
+                {study.screenshots.wideTitle}
+              </div>
+
+              <div
+                className={`mt-6 grid gap-5 ${
+                  study.screenshots.wide.length === 2 || study.screenshots.wide.length === 4
+                    ? "md:grid-cols-2"
+                    : "lg:grid-cols-3"
+                }`}
+              >
+                {study.screenshots.wide.map((shot) => (
+                  <figure
+                    key={shot.src}
+                    className="overflow-hidden rounded-[16px] border"
+                    style={{
+                      borderColor: "var(--sk-line)",
+                      backgroundColor: "var(--sk-bg)",
+                    }}
+                  >
+                    <div className="aspect-video w-full overflow-hidden bg-[#09090b]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={shot.src}
+                        alt={shot.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      />
+                    </div>
+                    <figcaption className="p-4">
+                      <h3
+                        className="text-[14px] font-semibold tracking-tight"
+                        style={{ color: "var(--sk-fg-strong)" }}
+                      >
+                        {shot.title}
+                      </h3>
+                      <p
+                        className="mt-1.5 text-[12.5px] leading-relaxed"
+                        style={{ color: "var(--sk-fg-muted)" }}
+                      >
+                        {shot.desc}
+                      </p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+
+            {/* Mobile Mini App Screens Showcase */}
+            {study.screenshots.mobile && (
+              <div className="sk-card rounded-[22px] p-6 sm:p-8">
+                <div
+                  className="font-geist-mono text-[11px] uppercase tracking-[0.14em]"
+                  style={{ color: "var(--sk-fg-dim)" }}
+                >
+                  {study.screenshots.mobileTitle}
+                </div>
+
+                <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  {study.screenshots.mobile.map((screen) => (
+                    <figure
+                      key={screen.src}
+                      className="overflow-hidden rounded-[18px] border p-2"
+                      style={{
+                        borderColor: "var(--sk-line)",
+                        backgroundColor: "var(--sk-bg)",
+                      }}
+                    >
+                      <div className="overflow-hidden rounded-[12px] bg-black">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={screen.src}
+                          alt={screen.label}
+                          loading="lazy"
+                          className="h-auto w-full object-contain"
+                        />
+                      </div>
+                      <figcaption
+                        className="font-geist-mono px-1.5 pb-1 pt-2.5 text-center text-[10.5px]"
+                        style={{ color: "var(--sk-fg-muted)" }}
+                      >
+                        {screen.label}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
+          </Reveal>
+        )}
+
         {/* Overview & Context Bento Pair */}
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <Reveal>

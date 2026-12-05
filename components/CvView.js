@@ -11,18 +11,25 @@ import { site, linkedinUrl, mediumUrl, telegramUrl, githubUrl, youtubeUrl } from
 const FEATURED_BUILDS = {
   id: [
     {
-      name: "PLUBIT Crypto Exchange",
+      name: "PLUBIT Crypto Exchange (plubit.io)",
       role: "Product & Exchange Operations (2025 - Sekarang)",
       detail:
-        "Setup white-label exchange, UI/UX & konfigurasi aplikasi, pre-release feature testing, Broker Panel, dan koordinasi operasional Market Maker.",
+        "Setup white-label exchange, UI/UX & konfigurasi Spot/Futures 150x/Grid/Copy Trading & aplikasi, pre-release QA, Broker Center, dan operasional Market Maker.",
       href: "/work/plubit",
     },
     {
       name: "Dungeon of Miners (DOM)",
-      role: "Web3 Product & Ecosystem (2025 - Sekarang)",
+      role: "Builder · Web, Staking, Mini App & Game (2025 - Sekarang)",
       detail:
-        "Telegram Mini App & game idle-mining Web3 di BNB Smart Chain dengan 1B fixed supply, 6 era Halving, dan sistem penarikan on-chain.",
+        "Bangun Landing Page Website, Staking Website BEP-20, Frontend Telegram Mini App (Mine Vault, Quests, Referral, BSC Withdraw), dan Game Mini App arcade 'Primal Dragon Arena'.",
       href: "/work/dom",
+    },
+    {
+      name: "Gayain Nusantara Platform (gayainnusantara.id)",
+      role: "Solo Fullstack Next.js & UI/UX (2024 - 2025)",
+      detail:
+        "Bangun website travel lengkap dari nol memakai Next.js App Router: bilingual ID/EN, filter destinasi, katalog 4 lini layanan, detail itinerary, dan reservasi WhatsApp.",
+      href: "/work/gayain",
     },
     {
       name: "PAIO Community & Partnerships",
@@ -41,18 +48,25 @@ const FEATURED_BUILDS = {
   ],
   en: [
     {
-      name: "PLUBIT Crypto Exchange",
+      name: "PLUBIT Crypto Exchange (plubit.io)",
       role: "Product & Exchange Operations (2025 - Present)",
       detail:
-        "White-label exchange setup, UI/UX & app configuration, pre-release feature testing, Broker Panel rollout, and Market Maker operations.",
+        "White-label exchange setup, UI/UX & Spot/150x Futures/Grid/Copy Trading app configuration, pre-release QA, Broker Center, and Market Maker operations.",
       href: "/work/plubit",
     },
     {
       name: "Dungeon of Miners (DOM)",
-      role: "Web3 Product & Ecosystem (2025 - Present)",
+      role: "Builder · Web, Staking, Mini App & Game (2025 - Present)",
       detail:
-        "Telegram Mini App & Web3 idle-mining game on BNB Smart Chain featuring a 1B fixed supply, 6 Halving eras, and automated on-chain withdrawals.",
+        "Built the official Landing Page Website, BEP-20 Staking Website, Telegram Mini App frontend (Mine Vault, Quests, Referral, BSC Withdraw), and 'Primal Dragon Arena' 32-bit arcade game.",
       href: "/work/dom",
+    },
+    {
+      name: "Gayain Nusantara Platform (gayainnusantara.id)",
+      role: "Solo Fullstack Next.js & UI/UX (2024 - 2025)",
+      detail:
+        "Solo-built Next.js App Router travel platform featuring bilingual ID/EN switching, destination filters, 4 service catalogs, itinerary pages, and WhatsApp booking.",
+      href: "/work/gayain",
     },
     {
       name: "PAIO Community & Partnerships",
